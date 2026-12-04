@@ -111,6 +111,67 @@ namespace SecureShield
                 MessageBoxIcon.Information
             );
         }
+
+
+        private (int RiskScore, string Details) AnalyzeURLStructure(string url)
+        {
+            int riskScore = 0;
+            List<string> findings = new List<string>();
+
+            Uri uri = new Uri(url);
+
+            // Check URL length
+            if (url.Length > 100)
+            {
+                riskScore += 15;
+                findings.Add("Unusually long URL");
+            }
+
+            // Check whether the host is an IP address
+            if (System.Net.IPAddress.TryParse(uri.Host, out _))
+            {
+                riskScore += 25;
+                findings.Add("IP address used instead of a domain name");
+            }
+
+            // Check for excessive subdomains
+            string[] domainParts = uri.Host.Split('.');
+
+            if (domainParts.Length > 3)
+            {
+                riskScore += 15;
+                findings.Add("Excessive subdomains");
+            }
+
+            // Check for suspicious characters
+            if (url.Contains("@"))
+            {
+                riskScore += 20;
+                findings.Add("Contains an @ symbol");
+            }
+
+            if (url.Contains("%"))
+            {
+                riskScore += 10;
+                findings.Add("Contains URL-encoded characters");
+            }
+
+            // Check for unusual hyphen usage in the hostname
+            if (uri.Host.Count(c => c == '-') >= 3)
+            {
+                riskScore += 15;
+                findings.Add("Multiple hyphens in domain name");
+            }
+
+            riskScore = Math.Min(riskScore, 100);
+
+            string details = findings.Count == 0
+                ? "No suspicious URL structure indicators detected."
+                : string.Join(", ", findings);
+
+            return (riskScore, details);
+        }
+
     }
 }
 
