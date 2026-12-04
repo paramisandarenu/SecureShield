@@ -515,9 +515,9 @@
             pnlScanResult.Controls.Add(lblResultTitle);
             pnlScanResult.Controls.Add(picResult);
             pnlScanResult.ImeMode = ImeMode.NoControl;
-            pnlScanResult.Location = new Point(30, 735);
+            pnlScanResult.Location = new Point(30, 744);
             pnlScanResult.Name = "pnlScanResult";
-            pnlScanResult.Size = new Size(1202, 200);
+            pnlScanResult.Size = new Size(1202, 246);
             pnlScanResult.TabIndex = 8;
             // 
             // lblResultExplanation
@@ -526,7 +526,7 @@
             lblResultExplanation.ForeColor = Color.FromArgb(156, 163, 175);
             lblResultExplanation.Location = new Point(25, 160);
             lblResultExplanation.Name = "lblResultExplanation";
-            lblResultExplanation.Size = new Size(830, 25);
+            lblResultExplanation.Size = new Size(840, 65);
             lblResultExplanation.TabIndex = 5;
             lblResultExplanation.Text = "Scan results and security analysis will appear here.";
             // 
@@ -610,9 +610,8 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            AutoSize = true;
             BackColor = Color.FromArgb(17, 24, 39);
-            ClientSize = new Size(1277, 965);
+            ClientSize = new Size(1277, 1031);
             Controls.Add(btnBackToDashboard);
             Controls.Add(pnlScanResult);
             Controls.Add(pnlScanAnalysis);

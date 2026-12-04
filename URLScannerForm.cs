@@ -14,11 +14,19 @@ namespace SecureShield
     {
         private DashboardForm dashboard;
 
+        private int safeCount = 0;
+        private int suspiciousCount = 0;
+        private int threatCount = 0;
+
         public URLScannerForm(DashboardForm dashboardForm)
         {
             InitializeComponent();
 
             dashboard = dashboardForm;
+
+            this.AutoScroll = true;
+            this.AutoSize = false;
+            this.AutoScrollMinSize = new Size(0, 1010);
         }
 
         private void pnlScanAnalysis_Paint(object sender, PaintEventArgs e)
@@ -94,7 +102,8 @@ namespace SecureShield
 
             return true;
         }
-        
+
+
         private void btnScanURL_Click(object sender, EventArgs e)
         {
             string enteredURL = txtURL.Text.Trim();
@@ -104,13 +113,125 @@ namespace SecureShield
                 return;
             }
 
-            MessageBox.Show(
-                "URL format is valid. Ready for security analysis.",
-                "SecureShield - URL Scanner",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-            );
+            try
+            {
+                // Run all three analysis components
+                var structureResult = AnalyzeURLStructure(enteredURL);
+
+                var domainResult = AnalyzeDomainIndicators(enteredURL);
+
+                var phishingResult = AnalyzePhishingIndicators(enteredURL);
+
+                // Calculate the overall risk score
+                int overallRiskScore = (int)Math.Round(
+                    (structureResult.RiskScore +
+                     domainResult.RiskScore +
+                     phishingResult.RiskScore) / 3.0
+                );
+
+                // Display individual analysis results
+                lblURLStructureStatus.Text =
+                    structureResult.RiskScore + "/100 Risk";
+
+                lblDomainStatus.Text =
+                    domainResult.RiskScore + "/100 Risk";
+
+                lblPhishingStatus.Text =
+                    phishingResult.RiskScore + "/100 Risk";
+
+                // Determine overall security assessment
+                string securityStatus;
+                Color statusColor;
+
+                if (overallRiskScore >= 60)
+                {
+                    securityStatus = "High Risk";
+                    statusColor = Color.FromArgb(248, 113, 113);
+                }
+                else if (overallRiskScore >= 30)
+                {
+                    securityStatus = "Suspicious";
+                    statusColor = Color.FromArgb(251, 191, 36);
+                }
+                else
+                {
+                    securityStatus = "No Major Indicators Detected";
+                    statusColor = Color.FromArgb(52, 211, 153);
+                }
+
+                // Update scan category counters
+                if (overallRiskScore < 30)
+                {
+                    safeCount++;
+                }
+                else if (overallRiskScore < 60)
+                {
+                    suspiciousCount++;
+                }
+                else
+                {
+                    threatCount++;
+                }
+
+                // Update the three status cards
+                lblSafeCount.Text = safeCount.ToString();
+                lblSuspiciousCount.Text = suspiciousCount.ToString();
+                lblThreatsCount.Text = threatCount.ToString();
+
+                // Update assessment panel
+                lblSecurityStatus.Text = securityStatus;
+                lblSecurityStatus.ForeColor = statusColor;
+
+                lblRiskScore.Text = overallRiskScore + "/100";
+
+                // Combine findings and remove duplicate indicators
+                List<string> allFindings = new List<string>();
+
+                if (structureResult.Details !=
+                    "No suspicious URL structure indicators detected.")
+                {
+                    allFindings.AddRange(
+                        structureResult.Details.Split(
+                            new string[] { ", " },
+                            StringSplitOptions.RemoveEmptyEntries));
+                }
+
+                if (domainResult.Details !=
+                    "No suspicious domain indicators detected.")
+                {
+                    allFindings.AddRange(
+                        domainResult.Details.Split(
+                            new string[] { ", " },
+                            StringSplitOptions.RemoveEmptyEntries));
+                }
+
+                if (phishingResult.Details !=
+                    "No common phishing indicators detected.")
+                {
+                    allFindings.AddRange(
+                        phishingResult.Details.Split(
+                            new string[] { ", " },
+                            StringSplitOptions.RemoveEmptyEntries));
+                }
+
+                List<string> uniqueFindings = allFindings.Distinct().ToList();
+
+                lblResultExplanation.Text = uniqueFindings.Count == 0
+                    ? "No suspicious indicators detected by the current heuristic checks."
+                    : "Detected Indicators:\n• " +
+                      string.Join("\n• ", uniqueFindings);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "An error occurred during URL analysis.\n\n" + ex.Message,
+                    "SecureShield",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
         }
+
 
 
         private (int RiskScore, string Details) AnalyzeURLStructure(string url)
