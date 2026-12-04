@@ -50,6 +50,9 @@
             lblTotalScansValue = new Label();
             lblTotalScansTitle = new Label();
             pnlThreats = new Panel();
+            picThreats = new PictureBox();
+            lblThreatsValue = new Label();
+            lblThreatsTitle = new Label();
             pnlUserInfo = new Panel();
             txtConfirmNewPassword = new TextBox();
             lblConfirmNewPassword = new Label();
@@ -66,9 +69,6 @@
             lblProfileUsername = new Label();
             lblProfileFullName = new Label();
             lblProfileTitle = new Label();
-            picThreats = new PictureBox();
-            lblThreatsValue = new Label();
-            lblThreatsTitle = new Label();
             pnlSafeURLs = new Panel();
             picSafeURLs = new PictureBox();
             lblSafeURLsValue = new Label();
@@ -109,8 +109,8 @@
             pnlTotalScans.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picTotalScans).BeginInit();
             pnlThreats.SuspendLayout();
-            pnlUserInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picThreats).BeginInit();
+            pnlUserInfo.SuspendLayout();
             pnlSafeURLs.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picSafeURLs).BeginInit();
             pnlRiskScore.SuspendLayout();
@@ -142,7 +142,7 @@
             pnlSidebar.Controls.Add(lblSidebarShield);
             pnlSidebar.Location = new Point(7, 12);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(236, 742);
+            pnlSidebar.Size = new Size(236, 837);
             pnlSidebar.TabIndex = 0;
             // 
             // btnLogout
@@ -282,6 +282,7 @@
             btnURLScanner.Text = "URL Scanner";
             btnURLScanner.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnURLScanner.UseVisualStyleBackColor = false;
+            btnURLScanner.Click += btnURLScanner_Click;
             // 
             // btnDashboard
             // 
@@ -404,6 +405,39 @@
             pnlThreats.Name = "pnlThreats";
             pnlThreats.Size = new Size(190, 105);
             pnlThreats.TabIndex = 4;
+            // 
+            // picThreats
+            // 
+            picThreats.BackColor = Color.Transparent;
+            picThreats.Image = (Image)resources.GetObject("picThreats.Image");
+            picThreats.Location = new Point(9, 12);
+            picThreats.Name = "picThreats";
+            picThreats.Size = new Size(32, 32);
+            picThreats.SizeMode = PictureBoxSizeMode.Zoom;
+            picThreats.TabIndex = 2;
+            picThreats.TabStop = false;
+            // 
+            // lblThreatsValue
+            // 
+            lblThreatsValue.AutoSize = true;
+            lblThreatsValue.Font = new Font("Segoe UI", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblThreatsValue.ForeColor = Color.FromArgb(249, 250, 251);
+            lblThreatsValue.Location = new Point(72, 42);
+            lblThreatsValue.Name = "lblThreatsValue";
+            lblThreatsValue.Size = new Size(50, 60);
+            lblThreatsValue.TabIndex = 1;
+            lblThreatsValue.Text = "0";
+            // 
+            // lblThreatsTitle
+            // 
+            lblThreatsTitle.AutoSize = true;
+            lblThreatsTitle.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblThreatsTitle.ForeColor = Color.FromArgb(148, 163, 184);
+            lblThreatsTitle.Location = new Point(47, 19);
+            lblThreatsTitle.Name = "lblThreatsTitle";
+            lblThreatsTitle.Size = new Size(140, 23);
+            lblThreatsTitle.TabIndex = 0;
+            lblThreatsTitle.Text = "Threats Detected";
             // 
             // pnlUserInfo
             // 
@@ -599,39 +633,6 @@
             lblProfileTitle.TabIndex = 0;
             lblProfileTitle.Text = "👤 My Profile";
             lblProfileTitle.Click += lblProfileTitle_Click;
-            // 
-            // picThreats
-            // 
-            picThreats.BackColor = Color.Transparent;
-            picThreats.Image = (Image)resources.GetObject("picThreats.Image");
-            picThreats.Location = new Point(9, 12);
-            picThreats.Name = "picThreats";
-            picThreats.Size = new Size(32, 32);
-            picThreats.SizeMode = PictureBoxSizeMode.Zoom;
-            picThreats.TabIndex = 2;
-            picThreats.TabStop = false;
-            // 
-            // lblThreatsValue
-            // 
-            lblThreatsValue.AutoSize = true;
-            lblThreatsValue.Font = new Font("Segoe UI", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblThreatsValue.ForeColor = Color.FromArgb(249, 250, 251);
-            lblThreatsValue.Location = new Point(72, 42);
-            lblThreatsValue.Name = "lblThreatsValue";
-            lblThreatsValue.Size = new Size(50, 60);
-            lblThreatsValue.TabIndex = 1;
-            lblThreatsValue.Text = "0";
-            // 
-            // lblThreatsTitle
-            // 
-            lblThreatsTitle.AutoSize = true;
-            lblThreatsTitle.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblThreatsTitle.ForeColor = Color.FromArgb(148, 163, 184);
-            lblThreatsTitle.Location = new Point(47, 19);
-            lblThreatsTitle.Name = "lblThreatsTitle";
-            lblThreatsTitle.Size = new Size(140, 23);
-            lblThreatsTitle.TabIndex = 0;
-            lblThreatsTitle.Text = "Threats Detected";
             // 
             // pnlSafeURLs
             // 
@@ -925,7 +926,7 @@
             pnlRecentScans.Controls.Add(lblRecentScansTitle);
             pnlRecentScans.Location = new Point(285, 508);
             pnlRecentScans.Name = "pnlRecentScans";
-            pnlRecentScans.Size = new Size(942, 138);
+            pnlRecentScans.Size = new Size(942, 188);
             pnlRecentScans.TabIndex = 14;
             pnlRecentScans.Paint += panel1_Paint_2;
             // 
@@ -965,7 +966,7 @@
             dgvRecentScans.RowHeadersWidth = 51;
             dgvRecentScans.RowTemplate.Height = 35;
             dgvRecentScans.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvRecentScans.Size = new Size(814, 80);
+            dgvRecentScans.Size = new Size(814, 113);
             dgvRecentScans.TabIndex = 3;
             // 
             // colScanTarget
@@ -1026,9 +1027,9 @@
             pnlQuickScan.Controls.Add(btnQuickScan);
             pnlQuickScan.Controls.Add(txtQuickScanUrl);
             pnlQuickScan.Controls.Add(lblQuickScanTitle);
-            pnlQuickScan.Location = new Point(286, 664);
+            pnlQuickScan.Location = new Point(285, 730);
             pnlQuickScan.Name = "pnlQuickScan";
-            pnlQuickScan.Size = new Size(941, 90);
+            pnlQuickScan.Size = new Size(941, 102);
             pnlQuickScan.TabIndex = 15;
             // 
             // btnQuickScan
@@ -1073,7 +1074,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             BackColor = Color.FromArgb(11, 17, 32);
-            ClientSize = new Size(1277, 766);
+            ClientSize = new Size(1277, 861);
             Controls.Add(pnlUserInfo);
             Controls.Add(pnlQuickScan);
             Controls.Add(pnlRecentScans);
@@ -1102,9 +1103,9 @@
             ((System.ComponentModel.ISupportInitialize)picTotalScans).EndInit();
             pnlThreats.ResumeLayout(false);
             pnlThreats.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picThreats).EndInit();
             pnlUserInfo.ResumeLayout(false);
             pnlUserInfo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)picThreats).EndInit();
             pnlSafeURLs.ResumeLayout(false);
             pnlSafeURLs.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picSafeURLs).EndInit();

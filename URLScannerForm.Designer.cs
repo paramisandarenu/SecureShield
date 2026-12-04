@@ -38,9 +38,9 @@
             lblEnterURL = new Label();
             picShield = new PictureBox();
             pnlSafe = new Panel();
-            picSafe = new PictureBox();
-            lblSafeTitle = new Label();
             lblSafeCount = new Label();
+            lblSafeTitle = new Label();
+            picSafe = new PictureBox();
             pnlSuspicious = new Panel();
             lblSuspiciousCount = new Label();
             lblSuspiciousTitle = new Label();
@@ -49,6 +49,29 @@
             lblThreatsCount = new Label();
             lblThreatsTitle = new Label();
             picThreats = new PictureBox();
+            pnlScanAnalysis = new Panel();
+            lblPhishingStatus = new Label();
+            lblPhishingDetail = new Label();
+            lblPhishing = new Label();
+            picPhishing = new PictureBox();
+            lblDomainStatus = new Label();
+            lblDomainDetail = new Label();
+            lblDomain = new Label();
+            picDomain = new PictureBox();
+            lblURLStructureStatus = new Label();
+            lblURLStructureDetail = new Label();
+            lblURLStructure = new Label();
+            picURLStructure = new PictureBox();
+            lblAnalysisTitle = new Label();
+            picAnalysis = new PictureBox();
+            pnlScanResult = new Panel();
+            lblResultExplanation = new Label();
+            lblRiskScore = new Label();
+            lblRiskScoreTitle = new Label();
+            lblSecurityStatus = new Label();
+            lblResultTitle = new Label();
+            picResult = new PictureBox();
+            btnBackToDashboard = new Button();
             pnlURLInput.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLink).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picShield).BeginInit();
@@ -58,6 +81,13 @@
             ((System.ComponentModel.ISupportInitialize)picSuspicious).BeginInit();
             pnlThreats.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picThreats).BeginInit();
+            pnlScanAnalysis.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picPhishing).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picDomain).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picURLStructure).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picAnalysis).BeginInit();
+            pnlScanResult.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picResult).BeginInit();
             SuspendLayout();
             // 
             // lblPageTitle
@@ -93,7 +123,7 @@
             pnlURLInput.Controls.Add(lblEnterURL);
             pnlURLInput.Location = new Point(30, 135);
             pnlURLInput.Name = "pnlURLInput";
-            pnlURLInput.Size = new Size(920, 155);
+            pnlURLInput.Size = new Size(1202, 155);
             pnlURLInput.TabIndex = 2;
             // 
             // picLink
@@ -115,23 +145,24 @@
             btnScanURL.FlatStyle = FlatStyle.Flat;
             btnScanURL.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnScanURL.ForeColor = Color.White;
-            btnScanURL.Location = new Point(740, 57);
+            btnScanURL.Location = new Point(1011, 58);
             btnScanURL.Name = "btnScanURL";
             btnScanURL.Size = new Size(150, 40);
             btnScanURL.TabIndex = 2;
             btnScanURL.Text = "Scan URL";
             btnScanURL.UseVisualStyleBackColor = false;
+            btnScanURL.Click += btnScanURL_Click;
             // 
             // txtURL
             // 
             txtURL.BackColor = Color.FromArgb(249, 250, 251);
             txtURL.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtURL.ForeColor = Color.FromArgb(17, 24, 39);
-            txtURL.Location = new Point(20, 58);
+            txtURL.Location = new Point(54, 58);
             txtURL.Multiline = true;
             txtURL.Name = "txtURL";
             txtURL.PlaceholderText = "https://example.com";
-            txtURL.Size = new Size(700, 38);
+            txtURL.Size = new Size(923, 38);
             txtURL.TabIndex = 1;
             // 
             // lblEnterURL
@@ -168,16 +199,16 @@
             pnlSafe.Size = new Size(285, 125);
             pnlSafe.TabIndex = 4;
             // 
-            // picSafe
+            // lblSafeCount
             // 
-            picSafe.BackColor = Color.Transparent;
-            picSafe.Image = (Image)resources.GetObject("picSafe.Image");
-            picSafe.Location = new Point(18, 18);
-            picSafe.Name = "picSafe";
-            picSafe.Size = new Size(42, 42);
-            picSafe.SizeMode = PictureBoxSizeMode.Zoom;
-            picSafe.TabIndex = 0;
-            picSafe.TabStop = false;
+            lblSafeCount.AutoSize = true;
+            lblSafeCount.BackColor = Color.Transparent;
+            lblSafeCount.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSafeCount.Location = new Point(75, 52);
+            lblSafeCount.Name = "lblSafeCount";
+            lblSafeCount.Size = new Size(43, 50);
+            lblSafeCount.TabIndex = 2;
+            lblSafeCount.Text = "0";
             // 
             // lblSafeTitle
             // 
@@ -191,16 +222,16 @@
             lblSafeTitle.TabIndex = 1;
             lblSafeTitle.Text = "Safe URLs";
             // 
-            // lblSafeCount
+            // picSafe
             // 
-            lblSafeCount.AutoSize = true;
-            lblSafeCount.BackColor = Color.Transparent;
-            lblSafeCount.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblSafeCount.Location = new Point(75, 52);
-            lblSafeCount.Name = "lblSafeCount";
-            lblSafeCount.Size = new Size(43, 50);
-            lblSafeCount.TabIndex = 2;
-            lblSafeCount.Text = "0";
+            picSafe.BackColor = Color.Transparent;
+            picSafe.Image = (Image)resources.GetObject("picSafe.Image");
+            picSafe.Location = new Point(18, 18);
+            picSafe.Name = "picSafe";
+            picSafe.Size = new Size(42, 42);
+            picSafe.SizeMode = PictureBoxSizeMode.Zoom;
+            picSafe.TabIndex = 0;
+            picSafe.TabStop = false;
             // 
             // pnlSuspicious
             // 
@@ -209,7 +240,7 @@
             pnlSuspicious.Controls.Add(lblSuspiciousCount);
             pnlSuspicious.Controls.Add(lblSuspiciousTitle);
             pnlSuspicious.Controls.Add(picSuspicious);
-            pnlSuspicious.Location = new Point(346, 315);
+            pnlSuspicious.Location = new Point(488, 315);
             pnlSuspicious.Name = "pnlSuspicious";
             pnlSuspicious.Size = new Size(285, 125);
             pnlSuspicious.TabIndex = 5;
@@ -255,7 +286,7 @@
             pnlThreats.Controls.Add(lblThreatsCount);
             pnlThreats.Controls.Add(lblThreatsTitle);
             pnlThreats.Controls.Add(picThreats);
-            pnlThreats.Location = new Point(665, 315);
+            pnlThreats.Location = new Point(947, 315);
             pnlThreats.Name = "pnlThreats";
             pnlThreats.Size = new Size(285, 125);
             pnlThreats.TabIndex = 6;
@@ -294,13 +325,297 @@
             picThreats.TabIndex = 0;
             picThreats.TabStop = false;
             // 
+            // pnlScanAnalysis
+            // 
+            pnlScanAnalysis.BackColor = Color.FromArgb(31, 41, 55);
+            pnlScanAnalysis.BorderStyle = BorderStyle.FixedSingle;
+            pnlScanAnalysis.Controls.Add(lblPhishingStatus);
+            pnlScanAnalysis.Controls.Add(lblPhishingDetail);
+            pnlScanAnalysis.Controls.Add(lblPhishing);
+            pnlScanAnalysis.Controls.Add(picPhishing);
+            pnlScanAnalysis.Controls.Add(lblDomainStatus);
+            pnlScanAnalysis.Controls.Add(lblDomainDetail);
+            pnlScanAnalysis.Controls.Add(lblDomain);
+            pnlScanAnalysis.Controls.Add(picDomain);
+            pnlScanAnalysis.Controls.Add(lblURLStructureStatus);
+            pnlScanAnalysis.Controls.Add(lblURLStructureDetail);
+            pnlScanAnalysis.Controls.Add(lblURLStructure);
+            pnlScanAnalysis.Controls.Add(picURLStructure);
+            pnlScanAnalysis.Controls.Add(lblAnalysisTitle);
+            pnlScanAnalysis.Controls.Add(picAnalysis);
+            pnlScanAnalysis.Location = new Point(30, 465);
+            pnlScanAnalysis.Name = "pnlScanAnalysis";
+            pnlScanAnalysis.Size = new Size(1202, 249);
+            pnlScanAnalysis.TabIndex = 7;
+            pnlScanAnalysis.Paint += pnlScanAnalysis_Paint;
+            // 
+            // lblPhishingStatus
+            // 
+            lblPhishingStatus.AutoSize = true;
+            lblPhishingStatus.BackColor = Color.Transparent;
+            lblPhishingStatus.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPhishingStatus.ForeColor = Color.FromArgb(156, 163, 175);
+            lblPhishingStatus.Location = new Point(1043, 207);
+            lblPhishingStatus.Name = "lblPhishingStatus";
+            lblPhishingStatus.Size = new Size(63, 20);
+            lblPhishingStatus.TabIndex = 13;
+            lblPhishingStatus.Text = "Waiting";
+            // 
+            // lblPhishingDetail
+            // 
+            lblPhishingDetail.AutoSize = true;
+            lblPhishingDetail.BackColor = Color.Transparent;
+            lblPhishingDetail.ForeColor = Color.FromArgb(156, 163, 175);
+            lblPhishingDetail.Location = new Point(65, 207);
+            lblPhishingDetail.Name = "lblPhishingDetail";
+            lblPhishingDetail.Size = new Size(414, 20);
+            lblPhishingDetail.TabIndex = 12;
+            lblPhishingDetail.Text = "Checks for characteristics commonly associated with phishing";
+            // 
+            // lblPhishing
+            // 
+            lblPhishing.AutoSize = true;
+            lblPhishing.BackColor = Color.Transparent;
+            lblPhishing.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPhishing.Location = new Point(65, 182);
+            lblPhishing.Name = "lblPhishing";
+            lblPhishing.Size = new Size(175, 25);
+            lblPhishing.TabIndex = 11;
+            lblPhishing.Text = "Phishing Indicators";
+            // 
+            // picPhishing
+            // 
+            picPhishing.BackColor = Color.Transparent;
+            picPhishing.Image = (Image)resources.GetObject("picPhishing.Image");
+            picPhishing.Location = new Point(22, 184);
+            picPhishing.Name = "picPhishing";
+            picPhishing.Size = new Size(28, 28);
+            picPhishing.SizeMode = PictureBoxSizeMode.Zoom;
+            picPhishing.TabIndex = 10;
+            picPhishing.TabStop = false;
+            // 
+            // lblDomainStatus
+            // 
+            lblDomainStatus.AutoSize = true;
+            lblDomainStatus.BackColor = Color.Transparent;
+            lblDomainStatus.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDomainStatus.ForeColor = Color.FromArgb(156, 163, 175);
+            lblDomainStatus.Location = new Point(1043, 156);
+            lblDomainStatus.Name = "lblDomainStatus";
+            lblDomainStatus.Size = new Size(63, 20);
+            lblDomainStatus.TabIndex = 9;
+            lblDomainStatus.Text = "Waiting";
+            // 
+            // lblDomainDetail
+            // 
+            lblDomainDetail.AutoSize = true;
+            lblDomainDetail.BackColor = Color.Transparent;
+            lblDomainDetail.ForeColor = Color.FromArgb(156, 163, 175);
+            lblDomainDetail.Location = new Point(65, 156);
+            lblDomainDetail.Name = "lblDomainDetail";
+            lblDomainDetail.Size = new Size(254, 20);
+            lblDomainDetail.TabIndex = 8;
+            lblDomainDetail.Text = "Evaluates domain-related risk signals";
+            // 
+            // lblDomain
+            // 
+            lblDomain.AutoSize = true;
+            lblDomain.BackColor = Color.Transparent;
+            lblDomain.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDomain.Location = new Point(65, 128);
+            lblDomain.Name = "lblDomain";
+            lblDomain.Size = new Size(160, 25);
+            lblDomain.TabIndex = 7;
+            lblDomain.Text = "Domain Indicator";
+            // 
+            // picDomain
+            // 
+            picDomain.BackColor = Color.Transparent;
+            picDomain.Image = (Image)resources.GetObject("picDomain.Image");
+            picDomain.Location = new Point(22, 130);
+            picDomain.Name = "picDomain";
+            picDomain.Size = new Size(28, 28);
+            picDomain.SizeMode = PictureBoxSizeMode.Zoom;
+            picDomain.TabIndex = 6;
+            picDomain.TabStop = false;
+            // 
+            // lblURLStructureStatus
+            // 
+            lblURLStructureStatus.AutoSize = true;
+            lblURLStructureStatus.BackColor = Color.Transparent;
+            lblURLStructureStatus.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblURLStructureStatus.ForeColor = Color.FromArgb(156, 163, 175);
+            lblURLStructureStatus.Location = new Point(1043, 98);
+            lblURLStructureStatus.Name = "lblURLStructureStatus";
+            lblURLStructureStatus.Size = new Size(63, 20);
+            lblURLStructureStatus.TabIndex = 5;
+            lblURLStructureStatus.Text = "Waiting";
+            // 
+            // lblURLStructureDetail
+            // 
+            lblURLStructureDetail.AutoSize = true;
+            lblURLStructureDetail.BackColor = Color.Transparent;
+            lblURLStructureDetail.ForeColor = Color.FromArgb(156, 163, 175);
+            lblURLStructureDetail.Location = new Point(65, 98);
+            lblURLStructureDetail.Name = "lblURLStructureDetail";
+            lblURLStructureDetail.Size = new Size(390, 20);
+            lblURLStructureDetail.TabIndex = 4;
+            lblURLStructureDetail.Text = "Checks for unusual URL patterns and suspicious characters";
+            // 
+            // lblURLStructure
+            // 
+            lblURLStructure.AutoSize = true;
+            lblURLStructure.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblURLStructure.Location = new Point(65, 70);
+            lblURLStructure.Name = "lblURLStructure";
+            lblURLStructure.Size = new Size(205, 25);
+            lblURLStructure.TabIndex = 3;
+            lblURLStructure.Text = "URL Structure Analysis";
+            // 
+            // picURLStructure
+            // 
+            picURLStructure.BackColor = Color.Transparent;
+            picURLStructure.Image = (Image)resources.GetObject("picURLStructure.Image");
+            picURLStructure.Location = new Point(22, 72);
+            picURLStructure.Name = "picURLStructure";
+            picURLStructure.Size = new Size(28, 28);
+            picURLStructure.SizeMode = PictureBoxSizeMode.Zoom;
+            picURLStructure.TabIndex = 2;
+            picURLStructure.TabStop = false;
+            // 
+            // lblAnalysisTitle
+            // 
+            lblAnalysisTitle.AutoSize = true;
+            lblAnalysisTitle.BackColor = Color.Transparent;
+            lblAnalysisTitle.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAnalysisTitle.Location = new Point(60, 19);
+            lblAnalysisTitle.Name = "lblAnalysisTitle";
+            lblAnalysisTitle.Size = new Size(158, 31);
+            lblAnalysisTitle.TabIndex = 1;
+            lblAnalysisTitle.Text = "Scan Analysis";
+            // 
+            // picAnalysis
+            // 
+            picAnalysis.Image = (Image)resources.GetObject("picAnalysis.Image");
+            picAnalysis.Location = new Point(20, 17);
+            picAnalysis.Name = "picAnalysis";
+            picAnalysis.Size = new Size(32, 32);
+            picAnalysis.SizeMode = PictureBoxSizeMode.Zoom;
+            picAnalysis.TabIndex = 0;
+            picAnalysis.TabStop = false;
+            // 
+            // pnlScanResult
+            // 
+            pnlScanResult.BackColor = Color.FromArgb(31, 41, 55);
+            pnlScanResult.BorderStyle = BorderStyle.FixedSingle;
+            pnlScanResult.Controls.Add(lblResultExplanation);
+            pnlScanResult.Controls.Add(lblRiskScore);
+            pnlScanResult.Controls.Add(lblRiskScoreTitle);
+            pnlScanResult.Controls.Add(lblSecurityStatus);
+            pnlScanResult.Controls.Add(lblResultTitle);
+            pnlScanResult.Controls.Add(picResult);
+            pnlScanResult.ImeMode = ImeMode.NoControl;
+            pnlScanResult.Location = new Point(30, 735);
+            pnlScanResult.Name = "pnlScanResult";
+            pnlScanResult.Size = new Size(1202, 200);
+            pnlScanResult.TabIndex = 8;
+            // 
+            // lblResultExplanation
+            // 
+            lblResultExplanation.BackColor = Color.Transparent;
+            lblResultExplanation.ForeColor = Color.FromArgb(156, 163, 175);
+            lblResultExplanation.Location = new Point(25, 160);
+            lblResultExplanation.Name = "lblResultExplanation";
+            lblResultExplanation.Size = new Size(830, 25);
+            lblResultExplanation.TabIndex = 5;
+            lblResultExplanation.Text = "Scan results and security analysis will appear here.";
+            // 
+            // lblRiskScore
+            // 
+            lblRiskScore.AutoSize = true;
+            lblRiskScore.BackColor = Color.Transparent;
+            lblRiskScore.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblRiskScore.Location = new Point(120, 125);
+            lblRiskScore.Name = "lblRiskScore";
+            lblRiskScore.Size = new Size(119, 23);
+            lblRiskScore.TabIndex = 4;
+            lblRiskScore.Text = "Not Available";
+            // 
+            // lblRiskScoreTitle
+            // 
+            lblRiskScoreTitle.AutoSize = true;
+            lblRiskScoreTitle.BackColor = Color.Transparent;
+            lblRiskScoreTitle.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblRiskScoreTitle.ForeColor = Color.FromArgb(156, 163, 175);
+            lblRiskScoreTitle.Location = new Point(25, 125);
+            lblRiskScoreTitle.Name = "lblRiskScoreTitle";
+            lblRiskScoreTitle.Size = new Size(92, 23);
+            lblRiskScoreTitle.TabIndex = 3;
+            lblRiskScoreTitle.Text = "Risk Score";
+            // 
+            // lblSecurityStatus
+            // 
+            lblSecurityStatus.AutoSize = true;
+            lblSecurityStatus.BackColor = Color.Transparent;
+            lblSecurityStatus.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSecurityStatus.ForeColor = Color.FromArgb(96, 165, 250);
+            lblSecurityStatus.Location = new Point(25, 75);
+            lblSecurityStatus.Name = "lblSecurityStatus";
+            lblSecurityStatus.Size = new Size(219, 41);
+            lblSecurityStatus.TabIndex = 2;
+            lblSecurityStatus.Text = "Awaiting Scan";
+            // 
+            // lblResultTitle
+            // 
+            lblResultTitle.AutoSize = true;
+            lblResultTitle.BackColor = Color.Transparent;
+            lblResultTitle.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblResultTitle.Location = new Point(60, 20);
+            lblResultTitle.Name = "lblResultTitle";
+            lblResultTitle.Size = new Size(303, 31);
+            lblResultTitle.TabIndex = 1;
+            lblResultTitle.Text = "Security Assessment Result";
+            lblResultTitle.Click += lblResultTitle_Click;
+            // 
+            // picResult
+            // 
+            picResult.BackColor = Color.Transparent;
+            picResult.Image = (Image)resources.GetObject("picResult.Image");
+            picResult.Location = new Point(20, 18);
+            picResult.Name = "picResult";
+            picResult.Size = new Size(30, 30);
+            picResult.SizeMode = PictureBoxSizeMode.Zoom;
+            picResult.TabIndex = 0;
+            picResult.TabStop = false;
+            // 
+            // btnBackToDashboard
+            // 
+            btnBackToDashboard.BackColor = Color.FromArgb(31, 41, 55);
+            btnBackToDashboard.Cursor = Cursors.Hand;
+            btnBackToDashboard.FlatAppearance.BorderColor = Color.FromArgb(37, 99, 235);
+            btnBackToDashboard.FlatAppearance.MouseDownBackColor = Color.FromArgb(38, 52, 73);
+            btnBackToDashboard.FlatStyle = FlatStyle.Flat;
+            btnBackToDashboard.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnBackToDashboard.ForeColor = Color.FromArgb(96, 165, 250);
+            btnBackToDashboard.Location = new Point(1102, 45);
+            btnBackToDashboard.Name = "btnBackToDashboard";
+            btnBackToDashboard.Size = new Size(130, 38);
+            btnBackToDashboard.TabIndex = 9;
+            btnBackToDashboard.Text = "← Dashboard";
+            btnBackToDashboard.UseVisualStyleBackColor = false;
+            btnBackToDashboard.Click += btnBackToDashboard_Click;
+            // 
             // URLScannerForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoScroll = true;
             AutoSize = true;
             BackColor = Color.FromArgb(17, 24, 39);
-            ClientSize = new Size(982, 703);
+            ClientSize = new Size(1277, 965);
+            Controls.Add(btnBackToDashboard);
+            Controls.Add(pnlScanResult);
+            Controls.Add(pnlScanAnalysis);
             Controls.Add(pnlThreats);
             Controls.Add(pnlSuspicious);
             Controls.Add(pnlSafe);
@@ -312,6 +627,7 @@
             Name = "URLScannerForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "SecureShield - URL Scanner";
+            Load += URLScannerForm_Load;
             pnlURLInput.ResumeLayout(false);
             pnlURLInput.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picLink).EndInit();
@@ -325,6 +641,15 @@
             pnlThreats.ResumeLayout(false);
             pnlThreats.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picThreats).EndInit();
+            pnlScanAnalysis.ResumeLayout(false);
+            pnlScanAnalysis.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picPhishing).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picDomain).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picURLStructure).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picAnalysis).EndInit();
+            pnlScanResult.ResumeLayout(false);
+            pnlScanResult.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picResult).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -351,5 +676,28 @@
         private Label lblThreatsCount;
         private Label lblThreatsTitle;
         private PictureBox picThreats;
+        private Panel pnlScanAnalysis;
+        private PictureBox picAnalysis;
+        private Label lblAnalysisTitle;
+        private Label lblURLStructureDetail;
+        private Label lblURLStructure;
+        private PictureBox picURLStructure;
+        private Label lblURLStructureStatus;
+        private Label lblDomain;
+        private PictureBox picDomain;
+        private PictureBox picPhishing;
+        private Label lblDomainStatus;
+        private Label lblDomainDetail;
+        private Label lblPhishing;
+        private Label lblPhishingStatus;
+        private Label lblPhishingDetail;
+        private Panel pnlScanResult;
+        private Label lblResultTitle;
+        private PictureBox picResult;
+        private Label lblSecurityStatus;
+        private Label lblRiskScore;
+        private Label lblRiskScoreTitle;
+        private Label lblResultExplanation;
+        private Button btnBackToDashboard;
     }
 }

@@ -354,5 +354,12 @@ namespace SecureShield
         {
 
         }
+
+        private void btnURLScanner_Click(object sender, EventArgs e)
+        {
+            URLScannerForm scannerForm = new URLScannerForm(this);
+            this.Hide();
+            scannerForm.Show();
+        }  
     }
 }
