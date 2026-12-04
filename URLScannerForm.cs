@@ -172,6 +172,69 @@ namespace SecureShield
             return (riskScore, details);
         }
 
+
+        private (int RiskScore, string Details) AnalyzeDomainIndicators(string url)
+        {
+            int riskScore = 0;
+            List<string> findings = new List<string>();
+
+            Uri uri = new Uri(url);
+            string host = uri.Host.ToLowerInvariant();
+
+            // Check for IP address instead of domain name
+            if (System.Net.IPAddress.TryParse(host, out _))
+            {
+                riskScore += 25;
+                findings.Add("Domain uses an IP address");
+            }
+
+            // Check for excessive subdomains
+            string[] domainParts = host.Split('.');
+
+            if (domainParts.Length > 3)
+            {
+                riskScore += 15;
+                findings.Add("Domain contains multiple subdomains");
+            }
+
+            // Check for potentially suspicious domain keywords
+            string[] suspiciousKeywords =
+            {
+        "login",
+        "verify",
+        "secure",
+        "account",
+        "update",
+        "password",
+        "confirm",
+        "banking"
+    };
+
+            foreach (string keyword in suspiciousKeywords)
+            {
+                if (host.Contains(keyword))
+                {
+                    riskScore += 10;
+                    findings.Add("Contains potentially sensitive keyword: " + keyword);
+                }
+            }
+
+            // Check for excessive hyphens
+            if (host.Count(c => c == '-') >= 3)
+            {
+                riskScore += 15;
+                findings.Add("Domain contains multiple hyphens");
+            }
+
+            riskScore = Math.Min(riskScore, 100);
+
+            string details = findings.Count == 0
+                ? "No suspicious domain indicators detected."
+                : string.Join(", ", findings.Distinct());
+
+            return (riskScore, details);
+        }
+
     }
 }
 
