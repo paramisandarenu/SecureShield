@@ -235,6 +235,78 @@ namespace SecureShield
             return (riskScore, details);
         }
 
+
+        private (int RiskScore, string Details) AnalyzePhishingIndicators(string url)
+        {
+            int riskScore = 0;
+            List<string> findings = new List<string>();
+
+            Uri uri = new Uri(url);
+            string host = uri.Host.ToLowerInvariant();
+            string fullURL = url.ToLowerInvariant();
+
+            // Check for @ symbol
+            if (url.Contains("@"))
+            {
+                riskScore += 20;
+                findings.Add("Contains a potentially misleading @ symbol");
+            }
+
+            // Check for URL shorteners
+            string[] shorteners =
+            {
+        "bit.ly",
+        "tinyurl.com",
+        "t.co",
+        "is.gd",
+        "shorturl.at",
+        "ow.ly"
+    };
+
+            if (shorteners.Contains(host))
+            {
+                riskScore += 20;
+                findings.Add("Uses a URL shortening service");
+            }
+
+            // Check for suspicious phishing-related words
+            string[] phishingKeywords =
+            {
+        "login",
+        "verify",
+        "password",
+        "account",
+        "signin",
+        "banking",
+        "wallet",
+        "confirm"
+    };
+
+            foreach (string keyword in phishingKeywords)
+            {
+                if (fullURL.Contains(keyword))
+                {
+                    riskScore += 10;
+                    findings.Add("Contains phishing-related keyword: " + keyword);
+                }
+            }
+
+            // Check for IP address in hostname
+            if (System.Net.IPAddress.TryParse(host, out _))
+            {
+                riskScore += 25;
+                findings.Add("Uses an IP address instead of a domain name");
+            }
+
+            riskScore = Math.Min(riskScore, 100);
+
+            string details = findings.Count == 0
+                ? "No common phishing indicators detected."
+                : string.Join(", ", findings.Distinct());
+
+            return (riskScore, details);
+        }
+
     }
 }
 
