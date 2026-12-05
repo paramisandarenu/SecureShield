@@ -16,53 +16,78 @@ namespace SecureShield
         private int suspiciousCount = 0;
         private int threatCount = 0;
 
+        private const int SafeThreshold = 30;
+        private const int ThreatThreshold = 60;
+
         public URLScannerForm(DashboardForm dashboardForm)
         {
             InitializeComponent();
 
             dashboard = dashboardForm;
 
-            this.AutoScroll = true;
-            this.AutoSize = false;
-            this.AutoScrollMinSize = new Size(0, 1010);
+            AutoScroll = true;
+            AutoSize = false;
+            AutoScrollMinSize = new Size(0, 1010);
 
+            ResetAnalysisDisplay();
             LoadScannerStatistics();
         }
+
+        // ==========================================
+        // LOAD SCANNER STATISTICS FROM DATABASE
+        // ==========================================
 
         private void LoadScannerStatistics()
         {
             try
             {
-                if (dashboard == null || dashboard.UserID <= 0)
+                if (dashboard == null || dashboard.IsDisposed ||
+                    dashboard.UserID <= 0)
+                {
                     return;
+                }
 
-                using (SqlConnection connection = DatabaseHelper.GetConnection())
+                using (SqlConnection connection =
+                       DatabaseHelper.GetConnection())
                 {
                     connection.Open();
 
                     string query = @"
-                SELECT
-                    COUNT(*) AS TotalScans,
-                    SUM(CASE WHEN RiskScore < 30 THEN 1 ELSE 0 END) AS SafeScans,
-                    SUM(CASE WHEN RiskScore >= 30 AND RiskScore < 60 THEN 1 ELSE 0 END) AS SuspiciousScans,
-                    SUM(CASE WHEN RiskScore >= 60 THEN 1 ELSE 0 END) AS ThreatScans
-                FROM dbo.URLScanHistory
-                WHERE UserID = @UserID";
+                        SELECT
+                            COUNT(*) AS TotalScans,
+                            COALESCE(SUM(CASE
+                                WHEN RiskScore < 30 THEN 1
+                                ELSE 0 END), 0) AS SafeScans,
+                            COALESCE(SUM(CASE
+                                WHEN RiskScore >= 30 AND RiskScore < 60
+                                THEN 1 ELSE 0 END), 0) AS SuspiciousScans,
+                            COALESCE(SUM(CASE
+                                WHEN RiskScore >= 60 THEN 1
+                                ELSE 0 END), 0) AS ThreatScans
+                        FROM dbo.URLScanHistory
+                        WHERE UserID = @UserID";
 
-                    using (SqlCommand command = new SqlCommand(query, connection))
+                    using (SqlCommand command =
+                           new SqlCommand(query, connection))
                     {
                         command.Parameters.Add(
                             "@UserID",
                             System.Data.SqlDbType.Int
                         ).Value = dashboard.UserID;
 
-                        using (SqlDataReader reader = command.ExecuteReader())
+                        using (SqlDataReader reader =
+                               command.ExecuteReader())
                         {
                             if (reader.Read())
                             {
-                                safeCount = Convert.ToInt32(reader["SafeScans"]);
-                                suspiciousCount = Convert.ToInt32(reader["SuspiciousScans"]);
-                                threatCount = Convert.ToInt32(reader["ThreatScans"]);
+                                safeCount =
+                                    Convert.ToInt32(reader["SafeScans"]);
+
+                                suspiciousCount =
+                                    Convert.ToInt32(reader["SuspiciousScans"]);
+
+                                threatCount =
+                                    Convert.ToInt32(reader["ThreatScans"]);
                             }
                         }
                     }
@@ -75,32 +100,47 @@ namespace SecureShield
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Unable to load URL scanner statistics.\n\n" + ex.Message,
+                    "Unable to load URL scanner statistics.\n\n" +
+                    ex.Message,
                     "SecureShield",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );
             }
         }
-        private void pnlScanAnalysis_Paint(object sender, PaintEventArgs e)
+
+        // ==========================================
+        // RESET ANALYSIS DISPLAY
+        // ==========================================
+
+        private void ResetAnalysisDisplay()
         {
+            lblURLStructureStatus.Text = "Waiting";
+            lblDomainStatus.Text = "Waiting";
+            lblPhishingStatus.Text = "Waiting";
+
+            lblURLStructureDetail.Text =
+                "Checks for unusual URL patterns and suspicious characters";
+
+            lblDomainDetail.Text =
+                "Evaluates domain-related risk signals";
+
+            lblPhishingDetail.Text =
+                "Checks for characteristics commonly associated with phishing";
+
+            lblSecurityStatus.Text = "Awaiting Scan";
+            lblSecurityStatus.ForeColor =
+                Color.FromArgb(96, 165, 250);
+
+            lblRiskScore.Text = "Not Available";
+
+            lblResultExplanation.Text =
+                "Scan results and security analysis will appear here.";
         }
 
-        private void lblResultTitle_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void btnBackToDashboard_Click(object sender, EventArgs e)
-        {
-            dashboard.Show();
-            dashboard.BringToFront();
-
-            this.Close();
-        }
-
-        private void URLScannerForm_Load(object sender, EventArgs e)
-        {
-        }
+        // ==========================================
+        // URL VALIDATION
+        // ==========================================
 
         private bool IsValidURL(string url)
         {
@@ -160,6 +200,10 @@ namespace SecureShield
             return true;
         }
 
+        // ==========================================
+        // SCAN URL BUTTON
+        // ==========================================
+
         private void btnScanURL_Click(object sender, EventArgs e)
         {
             string enteredURL = txtURL.Text.Trim();
@@ -171,6 +215,9 @@ namespace SecureShield
 
             try
             {
+                btnScanURL.Enabled = false;
+                btnScanURL.Text = "Analyzing...";
+
                 // Run the three analysis components
                 var structureResult =
                     AnalyzeURLStructure(enteredURL);
@@ -188,7 +235,27 @@ namespace SecureShield
                      phishingResult.RiskScore) / 3.0
                 );
 
-                // Display individual analysis results
+                // Determine overall security assessment
+                string securityStatus;
+                Color statusColor;
+
+                if (overallRiskScore >= ThreatThreshold)
+                {
+                    securityStatus = "High Risk";
+                    statusColor = Color.FromArgb(248, 113, 113);
+                }
+                else if (overallRiskScore >= SafeThreshold)
+                {
+                    securityStatus = "Suspicious";
+                    statusColor = Color.FromArgb(251, 191, 36);
+                }
+                else
+                {
+                    securityStatus = "No Major Indicators Detected";
+                    statusColor = Color.FromArgb(52, 211, 153);
+                }
+
+                // Display individual risk scores
                 lblURLStructureStatus.Text =
                     structureResult.RiskScore + "/100 Risk";
 
@@ -198,67 +265,25 @@ namespace SecureShield
                 lblPhishingStatus.Text =
                     phishingResult.RiskScore + "/100 Risk";
 
-                // Determine overall security assessment
-                string securityStatus;
-                Color statusColor;
+                // Display individual analysis findings
+                lblURLStructureDetail.Text =
+                    structureResult.Details;
 
-                if (overallRiskScore >= 60)
-                {
-                    securityStatus = "High Risk";
+                lblDomainDetail.Text =
+                    domainResult.Details;
 
-                    statusColor = Color.FromArgb(
-                        248, 113, 113);
-                }
-                else if (overallRiskScore >= 30)
-                {
-                    securityStatus = "Suspicious";
+                lblPhishingDetail.Text =
+                    phishingResult.Details;
 
-                    statusColor = Color.FromArgb(
-                        251, 191, 36);
-                }
-                else
-                {
-                    securityStatus =
-                        "No Major Indicators Detected";
-
-                    statusColor = Color.FromArgb(
-                        52, 211, 153);
-                }
-
-                // Update local scanner counters
-                if (overallRiskScore < 30)
-                {
-                    safeCount++;
-                }
-                else if (overallRiskScore < 60)
-                {
-                    suspiciousCount++;
-                }
-                else
-                {
-                    threatCount++;
-                }
-
-                // Update scanner category cards
-                lblSafeCount.Text = safeCount.ToString();
-
-                lblSuspiciousCount.Text =
-                    suspiciousCount.ToString();
-
-                lblThreatsCount.Text =
-                    threatCount.ToString();
-
-                // Update assessment panel
+                // Display overall assessment
                 lblSecurityStatus.Text = securityStatus;
-
                 lblSecurityStatus.ForeColor = statusColor;
 
                 lblRiskScore.Text =
                     overallRiskScore + "/100";
 
-                // Combine analysis findings
-                List<string> allFindings =
-                    new List<string>();
+                // Combine all findings
+                List<string> allFindings = new List<string>();
 
                 if (structureResult.Details !=
                     "No suspicious URL structure indicators detected.")
@@ -296,18 +321,40 @@ namespace SecureShield
                 List<string> uniqueFindings =
                     allFindings.Distinct().ToList();
 
-                lblResultExplanation.Text =
-                    uniqueFindings.Count == 0
-                    ? "No suspicious indicators detected by the current heuristic checks."
-                    : "Detected Indicators:\n• " +
-                      string.Join("\n• ", uniqueFindings);
+                if (uniqueFindings.Count == 0)
+                {
+                    lblResultExplanation.Text =
+                        "No suspicious indicators were detected by the current heuristic checks.";
+                }
+                else
+                {
+                    lblResultExplanation.Text =
+                        "Detected Indicators:\n• " +
+                        string.Join("\n• ", uniqueFindings);
+                }
 
-                // Send the completed scan result to Dashboard
+                // Save the completed scan through Dashboard
                 if (dashboard != null && !dashboard.IsDisposed)
                 {
                     dashboard.RegisterURLScan(
                         enteredURL,
                         overallRiskScore
+                    );
+
+                    // Reload counters from the database.
+                    // This avoids increasing local counters
+                    // when the database save fails.
+                    LoadScannerStatistics();
+                }
+                else
+                {
+                    MessageBox.Show(
+                        "The scan was completed, but the dashboard " +
+                        "connection is unavailable. The result may not " +
+                        "have been saved.",
+                        "SecureShield",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
                     );
                 }
             }
@@ -321,7 +368,16 @@ namespace SecureShield
                     MessageBoxIcon.Error
                 );
             }
+            finally
+            {
+                btnScanURL.Enabled = true;
+                btnScanURL.Text = "Scan URL";
+            }
         }
+
+        // ==========================================
+        // 1. URL STRUCTURE ANALYSIS
+        // ==========================================
 
         private (int RiskScore, string Details)
             AnalyzeURLStructure(string url)
@@ -339,7 +395,7 @@ namespace SecureShield
                 findings.Add("Unusually long URL");
             }
 
-            // Check whether host is an IP address
+            // Check IP address
             if (System.Net.IPAddress.TryParse(uri.Host, out _))
             {
                 riskScore += 25;
@@ -388,6 +444,10 @@ namespace SecureShield
             return (riskScore, details);
         }
 
+        // ==========================================
+        // 2. DOMAIN INDICATOR ANALYSIS
+        // ==========================================
+
         private (int RiskScore, string Details)
             AnalyzeDomainIndicators(string url)
         {
@@ -399,7 +459,7 @@ namespace SecureShield
 
             string host = uri.Host.ToLowerInvariant();
 
-            // Check for IP address
+            // Check IP address
             if (System.Net.IPAddress.TryParse(host, out _))
             {
                 riskScore += 25;
@@ -419,7 +479,7 @@ namespace SecureShield
                     "Domain contains multiple subdomains");
             }
 
-            // Check potentially suspicious domain keywords
+            // Suspicious domain keywords
             string[] suspiciousKeywords =
             {
                 "login",
@@ -461,6 +521,10 @@ namespace SecureShield
 
             return (riskScore, details);
         }
+
+        // ==========================================
+        // 3. PHISHING INDICATOR ANALYSIS
+        // ==========================================
 
         private (int RiskScore, string Details)
             AnalyzePhishingIndicators(string url)
@@ -544,6 +608,52 @@ namespace SecureShield
                 : string.Join(", ", findings.Distinct());
 
             return (riskScore, details);
+        }
+
+        // ==========================================
+        // NAVIGATION
+        // ==========================================
+
+        private void btnBackToDashboard_Click(
+            object sender, EventArgs e)
+        {
+            if (dashboard != null && !dashboard.IsDisposed)
+            {
+                dashboard.Show();
+                dashboard.BringToFront();
+
+                this.Close();
+            }
+            else
+            {
+                MessageBox.Show(
+                    "The dashboard is no longer available.",
+                    "SecureShield",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                this.Close();
+            }
+        }
+
+        // ==========================================
+        // EXISTING DESIGNER EVENT HANDLERS
+        // ==========================================
+
+        private void pnlScanAnalysis_Paint(
+            object sender, PaintEventArgs e)
+        {
+        }
+
+        private void lblResultTitle_Click(
+            object sender, EventArgs e)
+        {
+        }
+
+        private void URLScannerForm_Load(
+            object sender, EventArgs e)
+        {
         }
     }
 }

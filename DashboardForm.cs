@@ -1,8 +1,11 @@
 ﻿
 using Microsoft.Data.SqlClient;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
+using System.Linq;
+using System.Net;
 using System.Windows.Forms;
 
 namespace SecureShield
@@ -19,6 +22,9 @@ namespace SecureShield
         private int threatURLScans = 0;
         private int totalRiskScore = 0;
 
+        private const int SafeThreshold = 30;
+        private const int ThreatThreshold = 60;
+
         public int UserID
         {
             get { return userID; }
@@ -32,18 +38,23 @@ namespace SecureShield
 
             loggedInUsername = userName;
 
+            // Connect buttons that do not have Designer events
+            btnQuickScan.Click += btnQuickScan_Click;
+
             InitializeScanStatistics();
 
             LoadUserProfile();
 
-            // Load previously saved scans after retrieving UserID
             if (userID > 0)
             {
                 LoadScanHistory();
             }
         }
 
-        // Initialize dashboard statistics
+        // ==========================================
+        // INITIALIZE DASHBOARD STATISTICS
+        // ==========================================
+
         private void InitializeScanStatistics()
         {
             totalURLScans = 0;
@@ -66,7 +77,10 @@ namespace SecureShield
             dgvRecentScans.Rows.Clear();
         }
 
-        // Save a completed URL scan into SQL Server
+        // ==========================================
+        // SAVE URL SCAN TO DATABASE
+        // ==========================================
+
         public void RegisterURLScan(string scannedURL, int riskScore)
         {
             if (userID <= 0)
@@ -83,11 +97,11 @@ namespace SecureShield
 
             string securityStatus;
 
-            if (riskScore >= 60)
+            if (riskScore >= ThreatThreshold)
             {
                 securityStatus = "High Risk";
             }
-            else if (riskScore >= 30)
+            else if (riskScore >= SafeThreshold)
             {
                 securityStatus = "Suspicious";
             }
@@ -122,32 +136,26 @@ namespace SecureShield
                            new SqlCommand(query, connection))
                     {
                         command.Parameters.Add(
-                            "@UserID",
-                            SqlDbType.Int
+                            "@UserID", SqlDbType.Int
                         ).Value = userID;
 
                         command.Parameters.Add(
-                            "@ScannedURL",
-                            SqlDbType.NVarChar,
-                            2048
+                            "@ScannedURL", SqlDbType.NVarChar, 2048
                         ).Value = scannedURL;
 
                         command.Parameters.Add(
-                            "@RiskScore",
-                            SqlDbType.Int
+                            "@RiskScore", SqlDbType.Int
                         ).Value = riskScore;
 
                         command.Parameters.Add(
-                            "@SecurityStatus",
-                            SqlDbType.NVarChar,
-                            50
+                            "@SecurityStatus", SqlDbType.NVarChar, 50
                         ).Value = securityStatus;
 
                         command.ExecuteNonQuery();
                     }
                 }
 
-                // Refresh dashboard using saved database records
+                // Refresh Dashboard from saved records
                 LoadScanHistory();
             }
             catch (Exception ex)
@@ -162,7 +170,10 @@ namespace SecureShield
             }
         }
 
-        // Load scan history and statistics from SQL Server
+        // ==========================================
+        // LOAD SCAN HISTORY FROM DATABASE
+        // ==========================================
+
         private void LoadScanHistory()
         {
             try
@@ -193,8 +204,7 @@ namespace SecureShield
                            new SqlCommand(query, connection))
                     {
                         command.Parameters.Add(
-                            "@UserID",
-                            SqlDbType.Int
+                            "@UserID", SqlDbType.Int
                         ).Value = userID;
 
                         using (SqlDataReader reader = command.ExecuteReader())
@@ -216,12 +226,11 @@ namespace SecureShield
                                 totalURLScans++;
                                 totalRiskScore += riskScore;
 
-                                // Calculate category statistics
-                                if (riskScore >= 60)
+                                if (riskScore >= ThreatThreshold)
                                 {
                                     threatURLScans++;
                                 }
-                                else if (riskScore >= 30)
+                                else if (riskScore >= SafeThreshold)
                                 {
                                     suspiciousURLScans++;
                                 }
@@ -230,7 +239,7 @@ namespace SecureShield
                                     safeURLScans++;
                                 }
 
-                                // Display only the latest 10 records
+                                // Display latest 10 scans
                                 if (dgvRecentScans.Columns.Count >= 4 &&
                                     dgvRecentScans.Rows.Count < 10)
                                 {
@@ -240,27 +249,19 @@ namespace SecureShield
                                     DataGridViewRow row =
                                         dgvRecentScans.Rows[rowIndex];
 
-                                    if (dgvRecentScans.Columns.Contains("colScanTarget"))
-                                        row.Cells["colScanTarget"].Value = scannedURL;
-                                    else
-                                        row.Cells[0].Value = scannedURL;
+                                    row.Cells["colScanTarget"].Value =
+                                        scannedURL;
 
-                                    if (dgvRecentScans.Columns.Contains("colScanType"))
-                                        row.Cells["colScanType"].Value = "URL Scan";
-                                    else
-                                        row.Cells[1].Value = "URL Scan";
+                                    row.Cells["colScanType"].Value =
+                                        "URL Scan";
 
-                                    if (dgvRecentScans.Columns.Contains("colScanResult"))
-                                        row.Cells["colScanResult"].Value = securityStatus;
-                                    else
-                                        row.Cells[2].Value = securityStatus;
+                                    row.Cells["colScanResult"].Value =
+                                        securityStatus;
 
-                                    if (dgvRecentScans.Columns.Contains("colScanDate"))
-                                        row.Cells["colScanDate"].Value =
-                                            scanDate.ToString("dd MMM yyyy, hh:mm tt");
-                                    else
-                                        row.Cells[3].Value =
-                                            scanDate.ToString("dd MMM yyyy, hh:mm tt");
+                                    row.Cells["colScanDate"].Value =
+                                        scanDate.ToString(
+                                            "dd MMM yyyy, hh:mm tt"
+                                        );
                                 }
                             }
                         }
@@ -280,7 +281,10 @@ namespace SecureShield
             }
         }
 
-        // Update dashboard cards and scan activity
+        // ==========================================
+        // UPDATE DASHBOARD STATISTICS
+        // ==========================================
+
         private void UpdateDashboardStatistics()
         {
             lblTotalScansValue.Text =
@@ -327,6 +331,359 @@ namespace SecureShield
                     "   |   Threats: " + threatURLScans;
             }
         }
+
+        // ==========================================
+        // QUICK SCAN BUTTON
+        // ==========================================
+
+        private void btnQuickScan_Click(object sender, EventArgs e)
+        {
+            string enteredURL = txtQuickScanUrl.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(enteredURL))
+            {
+                MessageBox.Show(
+                    "Please enter a URL to scan.",
+                    "Quick Scan",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                txtQuickScanUrl.Focus();
+                return;
+            }
+
+            if (!IsValidQuickScanURL(enteredURL))
+            {
+                MessageBox.Show(
+                    "Please enter a valid HTTP or HTTPS website address.\n\n" +
+                    "Example: https://example.com",
+                    "Invalid URL",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                txtQuickScanUrl.Focus();
+                return;
+            }
+
+            try
+            {
+                btnQuickScan.Enabled = false;
+                btnQuickScan.Text = "Scanning...";
+
+                // Use the same three analysis categories
+                var structureResult =
+                    AnalyzeURLStructure(enteredURL);
+
+                var domainResult =
+                    AnalyzeDomainIndicators(enteredURL);
+
+                var phishingResult =
+                    AnalyzePhishingIndicators(enteredURL);
+
+                int riskScore = (int)Math.Round(
+                    (structureResult.RiskScore +
+                     domainResult.RiskScore +
+                     phishingResult.RiskScore) / 3.0
+                );
+
+                string securityStatus;
+
+                if (riskScore >= ThreatThreshold)
+                {
+                    securityStatus = "High Risk";
+                }
+                else if (riskScore >= SafeThreshold)
+                {
+                    securityStatus = "Suspicious";
+                }
+                else
+                {
+                    securityStatus = "No Major Indicators Detected";
+                }
+
+                // Save the scan and refresh Dashboard
+                RegisterURLScan(enteredURL, riskScore);
+
+                // Display result
+                string explanation =
+                    "URL: " + enteredURL +
+                    "\n\nRisk Score: " + riskScore + "/100" +
+                    "\nSecurity Status: " + securityStatus +
+                    "\n\nURL Structure: " +
+                    structureResult.Details +
+                    "\n\nDomain Analysis: " +
+                    domainResult.Details +
+                    "\n\nPhishing Analysis: " +
+                    phishingResult.Details +
+                    "\n\nNote: This is a heuristic analysis, not a guarantee that a website is safe.";
+
+                MessageBox.Show(
+                    explanation,
+                    "Quick Scan Result",
+                    MessageBoxButtons.OK,
+                    riskScore >= ThreatThreshold
+                        ? MessageBoxIcon.Error
+                        : riskScore >= SafeThreshold
+                            ? MessageBoxIcon.Warning
+                            : MessageBoxIcon.Information
+                );
+
+                txtQuickScanUrl.Clear();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "An error occurred during Quick Scan.\n\n" +
+                    ex.Message,
+                    "Quick Scan Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+            finally
+            {
+                btnQuickScan.Enabled = true;
+                btnQuickScan.Text = "Scan URL";
+            }
+        }
+
+        // ==========================================
+        // QUICK SCAN URL VALIDATION
+        // ==========================================
+
+        private bool IsValidQuickScanURL(string url)
+        {
+            if (!Uri.TryCreate(
+                url,
+                UriKind.Absolute,
+                out Uri uri))
+            {
+                return false;
+            }
+
+            if (uri.Scheme != Uri.UriSchemeHttp &&
+                uri.Scheme != Uri.UriSchemeHttps)
+            {
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(uri.Host) ||
+                !uri.Host.Contains("."))
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        // ==========================================
+        // 1. URL STRUCTURE ANALYSIS
+        // ==========================================
+
+        private (int RiskScore, string Details)
+            AnalyzeURLStructure(string url)
+        {
+            int riskScore = 0;
+            List<string> findings = new List<string>();
+
+            Uri uri = new Uri(url);
+
+            if (url.Length > 100)
+            {
+                riskScore += 15;
+                findings.Add("Unusually long URL");
+            }
+
+            if (IPAddress.TryParse(uri.Host, out _))
+            {
+                riskScore += 25;
+                findings.Add("IP address used instead of a domain name");
+            }
+
+            string[] domainParts = uri.Host.Split('.');
+
+            if (domainParts.Length > 3)
+            {
+                riskScore += 15;
+                findings.Add("Excessive subdomains");
+            }
+
+            if (url.Contains("@"))
+            {
+                riskScore += 20;
+                findings.Add("Contains an @ symbol");
+            }
+
+            if (url.Contains("%"))
+            {
+                riskScore += 10;
+                findings.Add("Contains URL-encoded characters");
+            }
+
+            if (uri.Host.Count(c => c == '-') >= 3)
+            {
+                riskScore += 15;
+                findings.Add("Multiple hyphens in domain name");
+            }
+
+            riskScore = Math.Min(riskScore, 100);
+
+            string details = findings.Count == 0
+                ? "No suspicious URL structure indicators detected."
+                : string.Join(", ", findings);
+
+            return (riskScore, details);
+        }
+
+        // ==========================================
+        // 2. DOMAIN INDICATOR ANALYSIS
+        // ==========================================
+
+        private (int RiskScore, string Details)
+            AnalyzeDomainIndicators(string url)
+        {
+            int riskScore = 0;
+            List<string> findings = new List<string>();
+
+            Uri uri = new Uri(url);
+            string host = uri.Host.ToLowerInvariant();
+
+            if (IPAddress.TryParse(host, out _))
+            {
+                riskScore += 25;
+                findings.Add("Domain uses an IP address");
+            }
+
+            string[] domainParts = host.Split('.');
+
+            if (domainParts.Length > 3)
+            {
+                riskScore += 15;
+                findings.Add("Domain contains multiple subdomains");
+            }
+
+            string[] suspiciousKeywords =
+            {
+                "login",
+                "verify",
+                "secure",
+                "account",
+                "update",
+                "password",
+                "confirm",
+                "banking"
+            };
+
+            foreach (string keyword in suspiciousKeywords)
+            {
+                if (host.Contains(keyword))
+                {
+                    riskScore += 10;
+
+                    findings.Add(
+                        "Contains potentially sensitive keyword: " +
+                        keyword
+                    );
+                }
+            }
+
+            if (host.Count(c => c == '-') >= 3)
+            {
+                riskScore += 15;
+                findings.Add("Domain contains multiple hyphens");
+            }
+
+            riskScore = Math.Min(riskScore, 100);
+
+            string details = findings.Count == 0
+                ? "No suspicious domain indicators detected."
+                : string.Join(", ", findings.Distinct());
+
+            return (riskScore, details);
+        }
+
+        // ==========================================
+        // 3. PHISHING INDICATOR ANALYSIS
+        // ==========================================
+
+        private (int RiskScore, string Details)
+            AnalyzePhishingIndicators(string url)
+        {
+            int riskScore = 0;
+            List<string> findings = new List<string>();
+
+            Uri uri = new Uri(url);
+
+            string host = uri.Host.ToLowerInvariant();
+            string fullURL = url.ToLowerInvariant();
+
+            if (url.Contains("@"))
+            {
+                riskScore += 20;
+                findings.Add("Contains a potentially misleading @ symbol");
+            }
+
+            string[] shorteners =
+            {
+                "bit.ly",
+                "tinyurl.com",
+                "t.co",
+                "is.gd",
+                "shorturl.at",
+                "ow.ly"
+            };
+
+            if (shorteners.Contains(host))
+            {
+                riskScore += 20;
+                findings.Add("Uses a URL shortening service");
+            }
+
+            string[] phishingKeywords =
+            {
+                "login",
+                "verify",
+                "password",
+                "account",
+                "signin",
+                "banking",
+                "wallet",
+                "confirm"
+            };
+
+            foreach (string keyword in phishingKeywords)
+            {
+                if (fullURL.Contains(keyword))
+                {
+                    riskScore += 10;
+
+                    findings.Add(
+                        "Contains phishing-related keyword: " +
+                        keyword
+                    );
+                }
+            }
+
+            if (IPAddress.TryParse(host, out _))
+            {
+                riskScore += 25;
+                findings.Add("Uses an IP address instead of a domain name");
+            }
+
+            riskScore = Math.Min(riskScore, 100);
+
+            string details = findings.Count == 0
+                ? "No common phishing indicators detected."
+                : string.Join(", ", findings.Distinct());
+
+            return (riskScore, details);
+        }
+
+        // ==========================================
+        // LOAD USER PROFILE
+        // ==========================================
 
         private void LoadUserProfile()
         {
@@ -378,7 +735,8 @@ namespace SecureShield
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Unable to load profile information.\n\n" + ex.Message,
+                    "Unable to load profile information.\n\n" +
+                    ex.Message,
                     "SecureShield",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
@@ -386,26 +744,41 @@ namespace SecureShield
             }
         }
 
-        private void button4_Click(object sender, EventArgs e)
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+
+        private void btnLogout_Click(object sender, EventArgs e)
         {
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to log out?",
+                "Confirm Logout",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                LoginForm loginForm = new LoginForm();
+
+                loginForm.Show();
+
+                this.Close();
+            }
         }
 
-        private void btnDashboard_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void lblWelcome_Click(object sender, EventArgs e)
-        {
-        }
+        // ==========================================
+        // PROFILE PANEL
+        // ==========================================
 
         private void pnlProfile_Click(object sender, EventArgs e)
         {
             pnlUserInfo.Visible = !pnlUserInfo.Visible;
         }
 
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-        }
+        // ==========================================
+        // SAVE PROFILE
+        // ==========================================
 
         private void btnSaveProfile_Click(object sender, EventArgs e)
         {
@@ -607,13 +980,54 @@ namespace SecureShield
             }
         }
 
+        // ==========================================
+        // CANCEL PROFILE EDITING
+        // ==========================================
+
         private void btnCancelProfile_Click(object sender, EventArgs e)
         {
             LoadUserProfile();
 
             txtProfilePassword.Clear();
+            txtCurrentPassword.Clear();
+            txtConfirmNewPassword.Clear();
 
             pnlUserInfo.Visible = false;
+        }
+
+        // ==========================================
+        // URL SCANNER NAVIGATION
+        // ==========================================
+
+        private void btnURLScanner_Click(object sender, EventArgs e)
+        {
+            URLScannerForm scannerForm = new URLScannerForm(this);
+
+            this.Hide();
+
+            scannerForm.Show();
+        }
+
+        // ==========================================
+        // EXISTING DESIGNER EVENT HANDLERS
+        // ==========================================
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            LoadScanHistory();
+            pnlUserInfo.Visible = false;
+        }
+
+        private void lblWelcome_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -654,15 +1068,6 @@ namespace SecureShield
 
         private void lblRecentScansTitle_Click(object sender, EventArgs e)
         {
-        }
-
-        private void btnURLScanner_Click(object sender, EventArgs e)
-        {
-            URLScannerForm scannerForm = new URLScannerForm(this);
-
-            this.Hide();
-
-            scannerForm.Show();
         }
 
         private void button1_Click(object sender, EventArgs e)
