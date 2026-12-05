@@ -1,0 +1,13 @@
+﻿CREATE TABLE URLScanHistory
+(
+    ScanID INT IDENTITY(1,1) PRIMARY KEY,
+    UserID INT NOT NULL,
+    ScannedURL NVARCHAR(2048) NOT NULL,
+    RiskScore INT NOT NULL,
+    SecurityStatus NVARCHAR(50) NOT NULL,
+    ScanDate DATETIME2 NOT NULL DEFAULT GETDATE(),
+
+    CONSTRAINT FK_URLScanHistory_Users
+        FOREIGN KEY (UserID)
+        REFERENCES Users(UserID)
+);
