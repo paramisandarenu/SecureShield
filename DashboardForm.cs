@@ -16,6 +16,11 @@ namespace SecureShield
         private string loggedInUsername;
         private int userID;
 
+        public int UserID
+        {
+            get { return userID; }
+        }
+
         public DashboardForm(string userName)
         {
             InitializeComponent();

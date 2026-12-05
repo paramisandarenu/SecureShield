@@ -70,6 +70,7 @@ namespace SecureShield
         }
 
         // Login
+
         private void btnLogin_Click(object sender, EventArgs e)
         {
             string username = txtUsername.Text.Trim();
@@ -96,9 +97,9 @@ namespace SecureShield
                     connection.Open();
 
                     string query = @"
-                        SELECT PasswordHash
-                        FROM Users
-                        WHERE Username = @Username";
+                SELECT UserID, PasswordHash
+                FROM Users
+                WHERE Username = @Username";
 
                     using (SqlCommand command =
                            new SqlCommand(query, connection))
@@ -108,35 +109,48 @@ namespace SecureShield
                             username
                         );
 
-                        object result =
-                            command.ExecuteScalar();
-
-                        if (result != null)
+                        using (SqlDataReader reader =
+                               command.ExecuteReader())
                         {
-                            string storedHash =
-                                result.ToString();
-
-                            bool passwordCorrect =
-                                PasswordHasher.VerifyPassword(
-                                    password,
-                                    storedHash
-                                );
-
-                            if (passwordCorrect)
+                            if (reader.Read())
                             {
-                                MessageBox.Show(
-                                    "Login successful!",
-                                    "SecureShield",
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Information
-                                );
+                                int userID =
+                                    Convert.ToInt32(reader["UserID"]);
 
-                                DashboardForm dashboardForm =
-                                    new DashboardForm(username);
+                                string storedHash =
+                                    reader["PasswordHash"].ToString();
 
-                                dashboardForm.Show();
+                                bool passwordCorrect =
+                                    PasswordHasher.VerifyPassword(
+                                        password,
+                                        storedHash
+                                    );
 
-                                this.Hide();
+                                if (passwordCorrect)
+                                {
+                                    MessageBox.Show(
+                                        "Login successful!",
+                                        "SecureShield",
+                                        MessageBoxButtons.OK,
+                                        MessageBoxIcon.Information
+                                    );
+
+                                    DashboardForm dashboardForm =
+                                        new DashboardForm(username);
+
+                                    dashboardForm.Show();
+
+                                    this.Hide();
+                                }
+                                else
+                                {
+                                    MessageBox.Show(
+                                        "Invalid username or password.",
+                                        "Login Failed",
+                                        MessageBoxButtons.OK,
+                                        MessageBoxIcon.Error
+                                    );
+                                }
                             }
                             else
                             {
@@ -147,15 +161,6 @@ namespace SecureShield
                                     MessageBoxIcon.Error
                                 );
                             }
-                        }
-                        else
-                        {
-                            MessageBox.Show(
-                                "Invalid username or password.",
-                                "Login Failed",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Error
-                            );
                         }
                     }
                 }
@@ -170,6 +175,7 @@ namespace SecureShield
                 );
             }
         }
+
 
         // Go to Registration
         private void lblRegister_Click(object sender, EventArgs e)
