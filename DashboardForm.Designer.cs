@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DashboardForm));
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
             pnlSidebar = new Panel();
             btnLogout = new Button();
             btnSettings = new Button();
@@ -881,15 +881,17 @@
             // 
             // lblScanActivityData
             // 
-            lblScanActivityData.AutoSize = true;
             lblScanActivityData.BackColor = Color.Transparent;
             lblScanActivityData.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblScanActivityData.ForeColor = Color.FromArgb(148, 163, 184);
-            lblScanActivityData.Location = new Point(15, 70);
+            lblScanActivityData.Location = new Point(15, 44);
             lblScanActivityData.Name = "lblScanActivityData";
-            lblScanActivityData.Size = new Size(182, 23);
+            lblScanActivityData.Size = new Size(331, 101);
             lblScanActivityData.TabIndex = 1;
             lblScanActivityData.Text = "No scan data available";
+            lblScanActivityData.TextAlign = ContentAlignment.MiddleLeft;
+            lblScanActivityData.UseCompatibleTextRendering = true;
+            lblScanActivityData.Click += lblScanActivityData_Click;
             // 
             // lblScanActivity
             // 
@@ -938,24 +940,24 @@
             dgvRecentScans.BackgroundColor = Color.FromArgb(17, 24, 39);
             dgvRecentScans.BorderStyle = BorderStyle.None;
             dgvRecentScans.CellBorderStyle = DataGridViewCellBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(37, 99, 235);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = Color.White;
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(37, 99, 235);
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dgvRecentScans.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = Color.FromArgb(37, 99, 235);
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle7.ForeColor = Color.White;
+            dataGridViewCellStyle7.SelectionBackColor = Color.FromArgb(37, 99, 235);
+            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.True;
+            dgvRecentScans.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             dgvRecentScans.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvRecentScans.Columns.AddRange(new DataGridViewColumn[] { colScanTarget, colScanType, colScanResult, colScanDate });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(17, 24, 39);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(249, 250, 251);
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(55, 65, 81);
-            dataGridViewCellStyle2.SelectionForeColor = Color.White;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgvRecentScans.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = Color.FromArgb(17, 24, 39);
+            dataGridViewCellStyle8.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle8.ForeColor = Color.FromArgb(249, 250, 251);
+            dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(55, 65, 81);
+            dataGridViewCellStyle8.SelectionForeColor = Color.White;
+            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
+            dgvRecentScans.DefaultCellStyle = dataGridViewCellStyle8;
             dgvRecentScans.EnableHeadersVisualStyles = false;
             dgvRecentScans.GridColor = Color.FromArgb(55, 65, 81);
             dgvRecentScans.Location = new Point(68, 53);
