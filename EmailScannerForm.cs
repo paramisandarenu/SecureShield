@@ -14,5 +14,10 @@ namespace SecureShield
         {
             InitializeComponent();
         }
+
+        private void lblSenderEmail_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

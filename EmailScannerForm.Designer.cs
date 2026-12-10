@@ -47,6 +47,18 @@
             picThreatDetected = new PictureBox();
             lblThreatDetectedTitle = new Label();
             lblThreatDetectedValue = new Label();
+            lblAnalysisTitle = new Label();
+            pnlEmailInput = new Panel();
+            lblSenderEmail = new Label();
+            txtSenderEmail = new TextBox();
+            lblEmailSubject = new Label();
+            txtEmailSubject = new TextBox();
+            lblEmailContent = new Label();
+            txtEmailContent = new TextBox();
+            btnAnalyzeEmail = new Button();
+            btnClearEmail = new Button();
+            lblResultsTitle = new Label();
+            pnlAnalysisResults = new Panel();
             pnlMain.SuspendLayout();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picBrandIcon).BeginInit();
@@ -56,11 +68,16 @@
             ((System.ComponentModel.ISupportInitialize)picSucpiciousEmails).BeginInit();
             pnlThreadDetected.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picThreatDetected).BeginInit();
+            pnlEmailInput.SuspendLayout();
             SuspendLayout();
             // 
             // pnlMain
             // 
             pnlMain.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pnlMain.Controls.Add(pnlAnalysisResults);
+            pnlMain.Controls.Add(lblResultsTitle);
+            pnlMain.Controls.Add(pnlEmailInput);
+            pnlMain.Controls.Add(lblAnalysisTitle);
             pnlMain.Controls.Add(pnlThreadDetected);
             pnlMain.Controls.Add(pnlSuspeciousEmails);
             pnlMain.Controls.Add(pnlEmailScanned);
@@ -274,6 +291,155 @@
             lblThreatDetectedValue.TabIndex = 4;
             lblThreatDetectedValue.Text = "00";
             // 
+            // lblAnalysisTitle
+            // 
+            lblAnalysisTitle.AutoSize = true;
+            lblAnalysisTitle.BackColor = Color.Transparent;
+            lblAnalysisTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAnalysisTitle.ForeColor = Color.FromArgb(249, 250, 251);
+            lblAnalysisTitle.Location = new Point(25, 290);
+            lblAnalysisTitle.Name = "lblAnalysisTitle";
+            lblAnalysisTitle.Size = new Size(305, 35);
+            lblAnalysisTitle.TabIndex = 5;
+            lblAnalysisTitle.Text = "Email Analysis Workpace";
+            // 
+            // pnlEmailInput
+            // 
+            pnlEmailInput.BackColor = Color.FromArgb(31, 41, 55);
+            pnlEmailInput.Controls.Add(btnClearEmail);
+            pnlEmailInput.Controls.Add(btnAnalyzeEmail);
+            pnlEmailInput.Controls.Add(txtEmailContent);
+            pnlEmailInput.Controls.Add(lblEmailContent);
+            pnlEmailInput.Controls.Add(txtEmailSubject);
+            pnlEmailInput.Controls.Add(lblEmailSubject);
+            pnlEmailInput.Controls.Add(txtSenderEmail);
+            pnlEmailInput.Controls.Add(lblSenderEmail);
+            pnlEmailInput.Location = new Point(25, 335);
+            pnlEmailInput.Name = "pnlEmailInput";
+            pnlEmailInput.Size = new Size(740, 390);
+            pnlEmailInput.TabIndex = 6;
+            // 
+            // lblSenderEmail
+            // 
+            lblSenderEmail.AutoSize = true;
+            lblSenderEmail.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSenderEmail.ForeColor = Color.FromArgb(229, 231, 235);
+            lblSenderEmail.Location = new Point(25, 20);
+            lblSenderEmail.Name = "lblSenderEmail";
+            lblSenderEmail.Size = new Size(184, 23);
+            lblSenderEmail.TabIndex = 0;
+            lblSenderEmail.Text = "Sender Email Address";
+            lblSenderEmail.Click += lblSenderEmail_Click;
+            // 
+            // txtSenderEmail
+            // 
+            txtSenderEmail.BackColor = Color.FromArgb(17, 24, 39);
+            txtSenderEmail.BorderStyle = BorderStyle.FixedSingle;
+            txtSenderEmail.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtSenderEmail.ForeColor = Color.FromArgb(249, 250, 251);
+            txtSenderEmail.Location = new Point(25, 50);
+            txtSenderEmail.Multiline = true;
+            txtSenderEmail.Name = "txtSenderEmail";
+            txtSenderEmail.Size = new Size(680, 35);
+            txtSenderEmail.TabIndex = 1;
+            // 
+            // lblEmailSubject
+            // 
+            lblEmailSubject.AutoSize = true;
+            lblEmailSubject.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblEmailSubject.ForeColor = Color.FromArgb(229, 231, 235);
+            lblEmailSubject.Location = new Point(25, 100);
+            lblEmailSubject.Name = "lblEmailSubject";
+            lblEmailSubject.Size = new Size(119, 23);
+            lblEmailSubject.TabIndex = 2;
+            lblEmailSubject.Text = "Email Subject";
+            // 
+            // txtEmailSubject
+            // 
+            txtEmailSubject.BackColor = Color.FromArgb(17, 24, 39);
+            txtEmailSubject.BorderStyle = BorderStyle.FixedSingle;
+            txtEmailSubject.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtEmailSubject.ForeColor = Color.FromArgb(249, 250, 251);
+            txtEmailSubject.Location = new Point(25, 130);
+            txtEmailSubject.Multiline = true;
+            txtEmailSubject.Name = "txtEmailSubject";
+            txtEmailSubject.Size = new Size(680, 35);
+            txtEmailSubject.TabIndex = 3;
+            // 
+            // lblEmailContent
+            // 
+            lblEmailContent.AutoSize = true;
+            lblEmailContent.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblEmailContent.ForeColor = Color.FromArgb(229, 231, 235);
+            lblEmailContent.Location = new Point(25, 180);
+            lblEmailContent.Name = "lblEmailContent";
+            lblEmailContent.Size = new Size(196, 23);
+            lblEmailContent.TabIndex = 4;
+            lblEmailContent.Text = "Email Message Content";
+            // 
+            // txtEmailContent
+            // 
+            txtEmailContent.BackColor = Color.FromArgb(17, 24, 39);
+            txtEmailContent.BorderStyle = BorderStyle.FixedSingle;
+            txtEmailContent.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtEmailContent.ForeColor = Color.FromArgb(249, 250, 251);
+            txtEmailContent.Location = new Point(25, 210);
+            txtEmailContent.Multiline = true;
+            txtEmailContent.Name = "txtEmailContent";
+            txtEmailContent.ScrollBars = ScrollBars.Vertical;
+            txtEmailContent.Size = new Size(680, 105);
+            txtEmailContent.TabIndex = 5;
+            // 
+            // btnAnalyzeEmail
+            // 
+            btnAnalyzeEmail.BackColor = Color.FromArgb(37, 99, 235);
+            btnAnalyzeEmail.Cursor = Cursors.Hand;
+            btnAnalyzeEmail.FlatAppearance.BorderSize = 0;
+            btnAnalyzeEmail.FlatStyle = FlatStyle.Flat;
+            btnAnalyzeEmail.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAnalyzeEmail.ForeColor = Color.White;
+            btnAnalyzeEmail.Location = new Point(405, 335);
+            btnAnalyzeEmail.Name = "btnAnalyzeEmail";
+            btnAnalyzeEmail.Size = new Size(170, 40);
+            btnAnalyzeEmail.TabIndex = 6;
+            btnAnalyzeEmail.Text = "Analyze Email";
+            btnAnalyzeEmail.UseVisualStyleBackColor = false;
+            // 
+            // btnClearEmail
+            // 
+            btnClearEmail.BackColor = Color.FromArgb(55, 65, 81);
+            btnClearEmail.Cursor = Cursors.Hand;
+            btnClearEmail.FlatAppearance.BorderSize = 0;
+            btnClearEmail.FlatStyle = FlatStyle.Flat;
+            btnClearEmail.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClearEmail.ForeColor = Color.White;
+            btnClearEmail.Location = new Point(590, 335);
+            btnClearEmail.Name = "btnClearEmail";
+            btnClearEmail.Size = new Size(115, 40);
+            btnClearEmail.TabIndex = 7;
+            btnClearEmail.Text = "Clear";
+            btnClearEmail.UseVisualStyleBackColor = false;
+            // 
+            // lblResultsTitle
+            // 
+            lblResultsTitle.AutoSize = true;
+            lblResultsTitle.BackColor = Color.Transparent;
+            lblResultsTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblResultsTitle.ForeColor = Color.FromArgb(249, 250, 251);
+            lblResultsTitle.Location = new Point(790, 290);
+            lblResultsTitle.Name = "lblResultsTitle";
+            lblResultsTitle.Size = new Size(284, 35);
+            lblResultsTitle.TabIndex = 7;
+            lblResultsTitle.Text = "Threat Analysis Results";
+            // 
+            // pnlAnalysisResults
+            // 
+            pnlAnalysisResults.BackColor = Color.FromArgb(31, 41, 55);
+            pnlAnalysisResults.Location = new Point(790, 335);
+            pnlAnalysisResults.Name = "pnlAnalysisResults";
+            pnlAnalysisResults.Size = new Size(385, 390);
+            pnlAnalysisResults.TabIndex = 8;
+            // 
             // EmailScannerForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -299,6 +465,8 @@
             pnlThreadDetected.ResumeLayout(false);
             pnlThreadDetected.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picThreatDetected).EndInit();
+            pnlEmailInput.ResumeLayout(false);
+            pnlEmailInput.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -323,5 +491,17 @@
         private Label lblThreatDetectedValue;
         private Label lblThreatDetectedTitle;
         private PictureBox picThreatDetected;
+        private Panel pnlEmailInput;
+        private Label lblAnalysisTitle;
+        private TextBox txtSenderEmail;
+        private Label lblSenderEmail;
+        private TextBox txtEmailSubject;
+        private Label lblEmailSubject;
+        private Button btnAnalyzeEmail;
+        private TextBox txtEmailContent;
+        private Label lblEmailContent;
+        private Button btnClearEmail;
+        private Panel pnlAnalysisResults;
+        private Label lblResultsTitle;
     }
 }
