@@ -40,16 +40,28 @@
             lblEmailScannedTitle = new Label();
             lblEmailScannedValue = new Label();
             pnlSuspeciousEmails = new Panel();
+            picSucpiciousEmails = new PictureBox();
+            lblSuspiciousEmailsTitle = new Label();
+            lblSuspiciousEmailsValue = new Label();
+            pnlThreadDetected = new Panel();
+            picThreatDetected = new PictureBox();
+            lblThreatDetectedTitle = new Label();
+            lblThreatDetectedValue = new Label();
             pnlMain.SuspendLayout();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picBrandIcon).BeginInit();
             pnlEmailScanned.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picEmailScanned).BeginInit();
+            pnlSuspeciousEmails.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picSucpiciousEmails).BeginInit();
+            pnlThreadDetected.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picThreatDetected).BeginInit();
             SuspendLayout();
             // 
             // pnlMain
             // 
             pnlMain.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pnlMain.Controls.Add(pnlThreadDetected);
             pnlMain.Controls.Add(pnlSuspeciousEmails);
             pnlMain.Controls.Add(pnlEmailScanned);
             pnlMain.Controls.Add(lblStatisticsTitle);
@@ -179,10 +191,88 @@
             // pnlSuspeciousEmails
             // 
             pnlSuspeciousEmails.BackColor = Color.FromArgb(31, 41, 55);
+            pnlSuspeciousEmails.Controls.Add(lblSuspiciousEmailsValue);
+            pnlSuspeciousEmails.Controls.Add(lblSuspiciousEmailsTitle);
+            pnlSuspeciousEmails.Controls.Add(picSucpiciousEmails);
             pnlSuspeciousEmails.Location = new Point(405, 155);
             pnlSuspeciousEmails.Name = "pnlSuspeciousEmails";
             pnlSuspeciousEmails.Size = new Size(355, 115);
             pnlSuspeciousEmails.TabIndex = 3;
+            // 
+            // picSucpiciousEmails
+            // 
+            picSucpiciousEmails.BackColor = Color.FromArgb(66, 48, 20);
+            picSucpiciousEmails.Location = new Point(20, 30);
+            picSucpiciousEmails.Name = "picSucpiciousEmails";
+            picSucpiciousEmails.Size = new Size(50, 50);
+            picSucpiciousEmails.SizeMode = PictureBoxSizeMode.Zoom;
+            picSucpiciousEmails.TabIndex = 1;
+            picSucpiciousEmails.TabStop = false;
+            // 
+            // lblSuspiciousEmailsTitle
+            // 
+            lblSuspiciousEmailsTitle.AutoSize = true;
+            lblSuspiciousEmailsTitle.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSuspiciousEmailsTitle.ForeColor = Color.FromArgb(156, 163, 175);
+            lblSuspiciousEmailsTitle.Location = new Point(90, 23);
+            lblSuspiciousEmailsTitle.Name = "lblSuspiciousEmailsTitle";
+            lblSuspiciousEmailsTitle.Size = new Size(152, 20);
+            lblSuspiciousEmailsTitle.TabIndex = 2;
+            lblSuspiciousEmailsTitle.Text = "SUSPICIOUS EMAILS";
+            // 
+            // lblSuspiciousEmailsValue
+            // 
+            lblSuspiciousEmailsValue.AutoSize = true;
+            lblSuspiciousEmailsValue.Font = new Font("Segoe UI", 22.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSuspiciousEmailsValue.ForeColor = Color.FromArgb(249, 250, 251);
+            lblSuspiciousEmailsValue.Location = new Point(90, 50);
+            lblSuspiciousEmailsValue.Name = "lblSuspiciousEmailsValue";
+            lblSuspiciousEmailsValue.Size = new Size(66, 52);
+            lblSuspiciousEmailsValue.TabIndex = 3;
+            lblSuspiciousEmailsValue.Text = "00";
+            // 
+            // pnlThreadDetected
+            // 
+            pnlThreadDetected.BackColor = Color.FromArgb(31, 41, 55);
+            pnlThreadDetected.Controls.Add(lblThreatDetectedValue);
+            pnlThreadDetected.Controls.Add(lblThreatDetectedTitle);
+            pnlThreadDetected.Controls.Add(picThreatDetected);
+            pnlThreadDetected.Location = new Point(785, 155);
+            pnlThreadDetected.Name = "pnlThreadDetected";
+            pnlThreadDetected.Size = new Size(390, 115);
+            pnlThreadDetected.TabIndex = 4;
+            // 
+            // picThreatDetected
+            // 
+            picThreatDetected.BackColor = Color.FromArgb(70, 35, 40);
+            picThreatDetected.Location = new Point(20, 30);
+            picThreatDetected.Name = "picThreatDetected";
+            picThreatDetected.Size = new Size(50, 50);
+            picThreatDetected.SizeMode = PictureBoxSizeMode.Zoom;
+            picThreatDetected.TabIndex = 2;
+            picThreatDetected.TabStop = false;
+            // 
+            // lblThreatDetectedTitle
+            // 
+            lblThreatDetectedTitle.AutoSize = true;
+            lblThreatDetectedTitle.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblThreatDetectedTitle.ForeColor = Color.FromArgb(156, 163, 175);
+            lblThreatDetectedTitle.Location = new Point(90, 23);
+            lblThreatDetectedTitle.Name = "lblThreatDetectedTitle";
+            lblThreatDetectedTitle.Size = new Size(151, 20);
+            lblThreatDetectedTitle.TabIndex = 3;
+            lblThreatDetectedTitle.Text = "THREATS DETECTED";
+            // 
+            // lblThreatDetectedValue
+            // 
+            lblThreatDetectedValue.AutoSize = true;
+            lblThreatDetectedValue.Font = new Font("Segoe UI", 22.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblThreatDetectedValue.ForeColor = Color.FromArgb(249, 250, 251);
+            lblThreatDetectedValue.Location = new Point(90, 50);
+            lblThreatDetectedValue.Name = "lblThreatDetectedValue";
+            lblThreatDetectedValue.Size = new Size(66, 52);
+            lblThreatDetectedValue.TabIndex = 4;
+            lblThreatDetectedValue.Text = "00";
             // 
             // EmailScannerForm
             // 
@@ -203,6 +293,12 @@
             pnlEmailScanned.ResumeLayout(false);
             pnlEmailScanned.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picEmailScanned).EndInit();
+            pnlSuspeciousEmails.ResumeLayout(false);
+            pnlSuspeciousEmails.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picSucpiciousEmails).EndInit();
+            pnlThreadDetected.ResumeLayout(false);
+            pnlThreadDetected.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picThreatDetected).EndInit();
             ResumeLayout(false);
         }
 
@@ -220,5 +316,12 @@
         private Label lblEmailScannedValue;
         private Label lblEmailScannedTitle;
         private Panel pnlSuspeciousEmails;
+        private Label lblSuspiciousEmailsTitle;
+        private PictureBox picSucpiciousEmails;
+        private Panel pnlThreadDetected;
+        private Label lblSuspiciousEmailsValue;
+        private Label lblThreatDetectedValue;
+        private Label lblThreatDetectedTitle;
+        private PictureBox picThreatDetected;
     }
 }
