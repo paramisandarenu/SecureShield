@@ -610,6 +610,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
+            AutoScrollMinSize = new Size(0, 1200);
             BackColor = Color.FromArgb(17, 24, 39);
             ClientSize = new Size(1277, 1031);
             Controls.Add(btnBackToDashboard);
@@ -623,9 +624,11 @@
             Controls.Add(lblDescription);
             Controls.Add(lblPageTitle);
             ForeColor = Color.FromArgb(249, 250, 251);
+            MinimumSize = new Size(1200, 800);
             Name = "URLScannerForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "SecureShield - URL Scanner";
+            WindowState = FormWindowState.Maximized;
             Load += URLScannerForm_Load;
             pnlURLInput.ResumeLayout(false);
             pnlURLInput.PerformLayout();

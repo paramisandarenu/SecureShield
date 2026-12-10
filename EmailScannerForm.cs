@@ -19,5 +19,10 @@ namespace SecureShield
         {
 
         }
+
+        private void EmailScannerForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
