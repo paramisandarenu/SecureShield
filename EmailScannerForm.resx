@@ -167,30 +167,6 @@
   <metadata name="colEmailScanDate.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <data name="btnBackToDashboard.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABGdBTUEAALGPC/xhBQAAAERJREFUOE9j
-        YBgFAw/+///f8P///xp0cZIA1BAQ2IYuRzRAMmQnuhzRAMkQogC6fjigmkEgQBWvwQAtDGtFFx8FgwAA
-        AP+QmVHpkXgXAAAAAElFTkSuQmCC
-</value>
-  </data>
-  <data name="picBrandIcon.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAABGdBTUEAALGPC/xhBQAAAotJREFUWEft
-        lzuLU0EUx7M+KhvBr6Dgq9JCYREXRBtru83OuQg+GrUTFDTYipUoLoLiZs6s2Ig2YrWdNrZ+Bu1WECRz
-        JuzIbDI3556bmEnu3QeSHxwI53/mzP/O5M4kjcaMGekA2ochZH5HyYw7r5B+A5LnEXJBk/XbQnPFHwBN
-        a9LUyNC0FsbIPrXT28IhBnqxAUjQj/BZ6puRGfdA9q3EqC2MobQ1rZbfI8eFnNJkZH0+rupXALBzRDbN
-        w7gfmbbH5ZhRKGNPANLPUp9+LLY7h+WYsTRX7DHZCJBuy7pJAU13Sn2NPSrrxsINKkOZ1KsSes4MVmFm
-        cBLA0AuZ2zUGM6Tlfp8Nnt8VBpm5Xqy6c1HbcYP/MheobJDfJJmh6wVN042Qb3g/x/MR0PSMmxt2pcUe
-        Ia5Oc5MsvfGH8hVE+zjmFdJNPrm8hxXSc67DqlvgegSQnuQ1r9cPSj2JwUTufSFvir9WoslUcwFA+zHW
-        SS0ZZvDPaK0fplvYVqXdBTmGA0idGg0Ob1IymWguMK53EoD0LTZZaPl9Ug9Ic9DuXJQ1kivv/N78YZC+
-        SD2Z5gqdySfW9pPUI4OV61yS2jAA3ec4ZrFNp6Q+EXx1pMZJNRdI7ZmEYgduZuil1CdFoX3Ftvep1Kei
-        +MTDD+ckvJ+rdfUigO4Ra2ylngpookEfe1fqlVDsr2Q2xZsHmr6yh+xKvTLXlv1+vj1K2w+yZhShlo8N
-        x4ysqQXQdJZPBEjfZY0k1BQeDOm0rKkV1e5eFibDzTFfqtNuXtaBcWMP8VpovrUnS5P3VudWCJkPMckf
-        /XroHRm/pJFSaFqXQ7eVsDL8DY+xmZvml/JWEd5MZdx9QHdvy97SGf8jfwE0XxeZLE5ihAAAAABJRU5E
-        rkJggg==
-</value>
-  </data>
   <data name="picAnalysisSummary.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABGdBTUEAALGPC/xhBQAAAKRJREFUOE/l
@@ -328,6 +304,30 @@
         PHMQc4sS8esnduv3TGdgTa9yBTNRPyyiHuy+sZhXwqcQ8T3dSMPfrNyTIZlcyWzwx/tLpgPHuZCHa9eI
         jX3TDC3aQAtfmbBMf9GsLzw3m7F/2RLNJuo2w1YYU0dwXipZSMZ5pY5hPtW4VLm85iV8HDFzac3dTvVg
         LysXGanj2J+RkZEs/wAbvwO9vvkXBQAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnBackToDashboard.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABGdBTUEAALGPC/xhBQAAAERJREFUOE9j
+        YBgFAw/+///f8P///xp0cZIA1BAQ2IYuRzRAMmQnuhzRAMkQogC6fjigmkEgQBWvwQAtDGtFFx8FgwAA
+        AP+QmVHpkXgXAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="picBrandIcon.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAABGdBTUEAALGPC/xhBQAAAotJREFUWEft
+        lzuLU0EUx7M+KhvBr6Dgq9JCYREXRBtru83OuQg+GrUTFDTYipUoLoLiZs6s2Ig2YrWdNrZ+Bu1WECRz
+        JuzIbDI3556bmEnu3QeSHxwI53/mzP/O5M4kjcaMGekA2ochZH5HyYw7r5B+A5LnEXJBk/XbQnPFHwBN
+        a9LUyNC0FsbIPrXT28IhBnqxAUjQj/BZ6puRGfdA9q3EqC2MobQ1rZbfI8eFnNJkZH0+rupXALBzRDbN
+        w7gfmbbH5ZhRKGNPANLPUp9+LLY7h+WYsTRX7DHZCJBuy7pJAU13Sn2NPSrrxsINKkOZ1KsSes4MVmFm
+        cBLA0AuZ2zUGM6Tlfp8Nnt8VBpm5Xqy6c1HbcYP/MheobJDfJJmh6wVN042Qb3g/x/MR0PSMmxt2pcUe
+        Ia5Oc5MsvfGH8hVE+zjmFdJNPrm8hxXSc67DqlvgegSQnuQ1r9cPSj2JwUTufSFvir9WoslUcwFA+zHW
+        SS0ZZvDPaK0fplvYVqXdBTmGA0idGg0Ob1IymWguMK53EoD0LTZZaPl9Ug9Ic9DuXJQ1kivv/N78YZC+
+        SD2Z5gqdySfW9pPUI4OV61yS2jAA3ec4ZrFNp6Q+EXx1pMZJNRdI7ZmEYgduZuil1CdFoX3Ftvep1Kei
+        +MTDD+ckvJ+rdfUigO4Ra2ylngpookEfe1fqlVDsr2Q2xZsHmr6yh+xKvTLXlv1+vj1K2w+yZhShlo8N
+        x4ysqQXQdJZPBEjfZY0k1BQeDOm0rKkV1e5eFibDzTFfqtNuXtaBcWMP8VpovrUnS5P3VudWCJkPMckf
+        /XroHRm/pJFSaFqXQ7eVsDL8DY+xmZvml/JWEd5MZdx9QHdvy97SGf8jfwE0XxeZLE5ihAAAAABJRU5E
+        rkJggg==
 </value>
   </data>
 </root>
