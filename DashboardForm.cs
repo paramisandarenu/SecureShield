@@ -33,6 +33,7 @@ namespace SecureShield
         public DashboardForm(string userName)
         {
             InitializeComponent();
+            btnEmailScanner.Click += btnEmailScanner_Click;
 
             pnlUserInfo.Visible = false;
 
@@ -1006,6 +1007,18 @@ namespace SecureShield
             this.Hide();
 
             scannerForm.Show();
+        }
+
+        // ==========================================
+        // EMAIL SCANNER NAVIGATION
+        // ==========================================
+        private void btnEmailScanner_Click(object sender, EventArgs e)
+        {
+            EmailScannerForm emailScannerForm = new EmailScannerForm(this);
+
+            this.Hide();
+
+            emailScannerForm.Show();
         }
 
         // ==========================================

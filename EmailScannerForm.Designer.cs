@@ -28,10 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(EmailScannerForm));
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             pnlMain = new Panel();
+            picRecentScans = new PictureBox();
+            picThreatAnalysis = new PictureBox();
+            picEmailAnalysis = new PictureBox();
             dgvRecentEmailScans = new DataGridView();
             colEmailSubject = new DataGridViewTextBoxColumn();
             colSenderEmail = new DataGridViewTextBoxColumn();
@@ -41,6 +44,10 @@
             colEmailScanDate = new DataGridViewTextBoxColumn();
             lblRecentScansTitle = new Label();
             pnlAnalysisResults = new Panel();
+            picAnalysisSummary = new PictureBox();
+            picDetectedIndicators = new PictureBox();
+            picSecurityStatus = new PictureBox();
+            picRiskScore = new PictureBox();
             lblAnalysisExplanation = new Label();
             lblAnalysisExplanationTitle = new Label();
             rtDetectedIndicators = new RichTextBox();
@@ -51,6 +58,9 @@
             lblRiskScoreTitle = new Label();
             lblResultsTitle = new Label();
             pnlEmailInput = new Panel();
+            picEmailContent = new PictureBox();
+            picSubject = new PictureBox();
+            picSender = new PictureBox();
             btnClearEmail = new Button();
             btnAnalyzeEmail = new Button();
             txtEmailContent = new TextBox();
@@ -78,20 +88,20 @@
             lblHeaderSubtitle = new Label();
             lblBrand = new Label();
             picBrandIcon = new PictureBox();
-            picEmailAnalysis = new PictureBox();
-            picSender = new PictureBox();
-            picSubject = new PictureBox();
-            picEmailContent = new PictureBox();
-            picThreatAnalysis = new PictureBox();
-            picRiskScore = new PictureBox();
-            picSecurityStatus = new PictureBox();
-            picDetectedIndicators = new PictureBox();
-            picAnalysisSummary = new PictureBox();
-            picRecentScans = new PictureBox();
             pnlMain.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picRecentScans).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picThreatAnalysis).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picEmailAnalysis).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvRecentEmailScans).BeginInit();
             pnlAnalysisResults.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picAnalysisSummary).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picDetectedIndicators).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picSecurityStatus).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picRiskScore).BeginInit();
             pnlEmailInput.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picEmailContent).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picSubject).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picSender).BeginInit();
             pnlThreadDetected.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picThreatDetected).BeginInit();
             pnlSuspeciousEmails.SuspendLayout();
@@ -100,22 +110,12 @@
             ((System.ComponentModel.ISupportInitialize)picEmailScanned).BeginInit();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picBrandIcon).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picEmailAnalysis).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picSender).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picSubject).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picEmailContent).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picThreatAnalysis).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picRiskScore).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picSecurityStatus).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picDetectedIndicators).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picAnalysisSummary).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)picRecentScans).BeginInit();
             SuspendLayout();
             // 
             // pnlMain
             // 
             pnlMain.AutoScroll = true;
-            pnlMain.AutoScrollMinSize = new Size(0, 1050);
+            pnlMain.AutoScrollMinSize = new Size(0, 1200);
             pnlMain.Controls.Add(picRecentScans);
             pnlMain.Controls.Add(picThreatAnalysis);
             pnlMain.Controls.Add(picEmailAnalysis);
@@ -132,8 +132,42 @@
             pnlMain.Controls.Add(pnlHeader);
             pnlMain.Location = new Point(0, 0);
             pnlMain.Name = "pnlMain";
-            pnlMain.Size = new Size(1200, 1050);
+            pnlMain.Size = new Size(1250, 1050);
             pnlMain.TabIndex = 0;
+            pnlMain.Paint += pnlMain_Paint;
+            // 
+            // picRecentScans
+            // 
+            picRecentScans.BackColor = Color.Transparent;
+            picRecentScans.Image = (Image)resources.GetObject("picRecentScans.Image");
+            picRecentScans.Location = new Point(25, 749);
+            picRecentScans.Name = "picRecentScans";
+            picRecentScans.Size = new Size(24, 24);
+            picRecentScans.SizeMode = PictureBoxSizeMode.Zoom;
+            picRecentScans.TabIndex = 12;
+            picRecentScans.TabStop = false;
+            // 
+            // picThreatAnalysis
+            // 
+            picThreatAnalysis.BackColor = Color.Transparent;
+            picThreatAnalysis.Image = (Image)resources.GetObject("picThreatAnalysis.Image");
+            picThreatAnalysis.Location = new Point(790, 301);
+            picThreatAnalysis.Name = "picThreatAnalysis";
+            picThreatAnalysis.Size = new Size(24, 24);
+            picThreatAnalysis.SizeMode = PictureBoxSizeMode.Zoom;
+            picThreatAnalysis.TabIndex = 11;
+            picThreatAnalysis.TabStop = false;
+            // 
+            // picEmailAnalysis
+            // 
+            picEmailAnalysis.BackColor = Color.Transparent;
+            picEmailAnalysis.Image = (Image)resources.GetObject("picEmailAnalysis.Image");
+            picEmailAnalysis.Location = new Point(25, 301);
+            picEmailAnalysis.Name = "picEmailAnalysis";
+            picEmailAnalysis.Size = new Size(24, 24);
+            picEmailAnalysis.SizeMode = PictureBoxSizeMode.Zoom;
+            picEmailAnalysis.TabIndex = 8;
+            picEmailAnalysis.TabStop = false;
             // 
             // dgvRecentEmailScans
             // 
@@ -145,25 +179,25 @@
             dgvRecentEmailScans.BackgroundColor = Color.FromArgb(31, 41, 55);
             dgvRecentEmailScans.BorderStyle = BorderStyle.None;
             dgvRecentEmailScans.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(31, 41, 55);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = Color.FromArgb(249, 250, 251);
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(37, 99, 235);
-            dataGridViewCellStyle1.SelectionForeColor = Color.White;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dgvRecentEmailScans.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(31, 41, 55);
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle5.ForeColor = Color.FromArgb(249, 250, 251);
+            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(37, 99, 235);
+            dataGridViewCellStyle5.SelectionForeColor = Color.White;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            dgvRecentEmailScans.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgvRecentEmailScans.ColumnHeadersHeight = 40;
             dgvRecentEmailScans.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvRecentEmailScans.Columns.AddRange(new DataGridViewColumn[] { colEmailSubject, colSenderEmail, colEmailRiskScore, colEmailStatus, colEmailIndicators, colEmailScanDate });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(31, 41, 55);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(229, 231, 235);
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(37, 99, 235);
-            dataGridViewCellStyle2.SelectionForeColor = Color.White;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgvRecentEmailScans.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = Color.FromArgb(31, 41, 55);
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = Color.FromArgb(229, 231, 235);
+            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(37, 99, 235);
+            dataGridViewCellStyle6.SelectionForeColor = Color.White;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dgvRecentEmailScans.DefaultCellStyle = dataGridViewCellStyle6;
             dgvRecentEmailScans.EnableHeadersVisualStyles = false;
             dgvRecentEmailScans.GridColor = Color.FromArgb(55, 65, 81);
             dgvRecentEmailScans.Location = new Point(25, 785);
@@ -255,6 +289,50 @@
             pnlAnalysisResults.Name = "pnlAnalysisResults";
             pnlAnalysisResults.Size = new Size(385, 390);
             pnlAnalysisResults.TabIndex = 8;
+            // 
+            // picAnalysisSummary
+            // 
+            picAnalysisSummary.BackColor = Color.Transparent;
+            picAnalysisSummary.Image = (Image)resources.GetObject("picAnalysisSummary.Image");
+            picAnalysisSummary.Location = new Point(13, 327);
+            picAnalysisSummary.Name = "picAnalysisSummary";
+            picAnalysisSummary.Size = new Size(20, 20);
+            picAnalysisSummary.SizeMode = PictureBoxSizeMode.Zoom;
+            picAnalysisSummary.TabIndex = 15;
+            picAnalysisSummary.TabStop = false;
+            // 
+            // picDetectedIndicators
+            // 
+            picDetectedIndicators.BackColor = Color.Transparent;
+            picDetectedIndicators.Image = (Image)resources.GetObject("picDetectedIndicators.Image");
+            picDetectedIndicators.Location = new Point(13, 199);
+            picDetectedIndicators.Name = "picDetectedIndicators";
+            picDetectedIndicators.Size = new Size(20, 20);
+            picDetectedIndicators.SizeMode = PictureBoxSizeMode.Zoom;
+            picDetectedIndicators.TabIndex = 14;
+            picDetectedIndicators.TabStop = false;
+            // 
+            // picSecurityStatus
+            // 
+            picSecurityStatus.BackColor = Color.Transparent;
+            picSecurityStatus.Image = (Image)resources.GetObject("picSecurityStatus.Image");
+            picSecurityStatus.Location = new Point(13, 116);
+            picSecurityStatus.Name = "picSecurityStatus";
+            picSecurityStatus.Size = new Size(20, 20);
+            picSecurityStatus.SizeMode = PictureBoxSizeMode.Zoom;
+            picSecurityStatus.TabIndex = 13;
+            picSecurityStatus.TabStop = false;
+            // 
+            // picRiskScore
+            // 
+            picRiskScore.BackColor = Color.Transparent;
+            picRiskScore.Image = (Image)resources.GetObject("picRiskScore.Image");
+            picRiskScore.Location = new Point(13, 20);
+            picRiskScore.Name = "picRiskScore";
+            picRiskScore.Size = new Size(20, 20);
+            picRiskScore.SizeMode = PictureBoxSizeMode.Zoom;
+            picRiskScore.TabIndex = 12;
+            picRiskScore.TabStop = false;
             // 
             // lblAnalysisExplanation
             // 
@@ -372,6 +450,39 @@
             pnlEmailInput.Name = "pnlEmailInput";
             pnlEmailInput.Size = new Size(740, 390);
             pnlEmailInput.TabIndex = 6;
+            // 
+            // picEmailContent
+            // 
+            picEmailContent.BackColor = Color.Transparent;
+            picEmailContent.Image = (Image)resources.GetObject("picEmailContent.Image");
+            picEmailContent.Location = new Point(25, 184);
+            picEmailContent.Name = "picEmailContent";
+            picEmailContent.Size = new Size(20, 20);
+            picEmailContent.SizeMode = PictureBoxSizeMode.Zoom;
+            picEmailContent.TabIndex = 10;
+            picEmailContent.TabStop = false;
+            // 
+            // picSubject
+            // 
+            picSubject.BackColor = Color.Transparent;
+            picSubject.Image = (Image)resources.GetObject("picSubject.Image");
+            picSubject.Location = new Point(25, 104);
+            picSubject.Name = "picSubject";
+            picSubject.Size = new Size(20, 20);
+            picSubject.SizeMode = PictureBoxSizeMode.Zoom;
+            picSubject.TabIndex = 9;
+            picSubject.TabStop = false;
+            // 
+            // picSender
+            // 
+            picSender.BackColor = Color.Transparent;
+            picSender.Image = (Image)resources.GetObject("picSender.Image");
+            picSender.Location = new Point(25, 24);
+            picSender.Name = "picSender";
+            picSender.Size = new Size(20, 20);
+            picSender.SizeMode = PictureBoxSizeMode.Zoom;
+            picSender.TabIndex = 8;
+            picSender.TabStop = false;
             // 
             // btnClearEmail
             // 
@@ -698,116 +809,6 @@
             picBrandIcon.TabIndex = 0;
             picBrandIcon.TabStop = false;
             // 
-            // picEmailAnalysis
-            // 
-            picEmailAnalysis.BackColor = Color.Transparent;
-            picEmailAnalysis.Image = (Image)resources.GetObject("picEmailAnalysis.Image");
-            picEmailAnalysis.Location = new Point(25, 301);
-            picEmailAnalysis.Name = "picEmailAnalysis";
-            picEmailAnalysis.Size = new Size(24, 24);
-            picEmailAnalysis.SizeMode = PictureBoxSizeMode.Zoom;
-            picEmailAnalysis.TabIndex = 8;
-            picEmailAnalysis.TabStop = false;
-            // 
-            // picSender
-            // 
-            picSender.BackColor = Color.Transparent;
-            picSender.Image = (Image)resources.GetObject("picSender.Image");
-            picSender.Location = new Point(25, 24);
-            picSender.Name = "picSender";
-            picSender.Size = new Size(20, 20);
-            picSender.SizeMode = PictureBoxSizeMode.Zoom;
-            picSender.TabIndex = 8;
-            picSender.TabStop = false;
-            // 
-            // picSubject
-            // 
-            picSubject.BackColor = Color.Transparent;
-            picSubject.Image = (Image)resources.GetObject("picSubject.Image");
-            picSubject.Location = new Point(25, 104);
-            picSubject.Name = "picSubject";
-            picSubject.Size = new Size(20, 20);
-            picSubject.SizeMode = PictureBoxSizeMode.Zoom;
-            picSubject.TabIndex = 9;
-            picSubject.TabStop = false;
-            // 
-            // picEmailContent
-            // 
-            picEmailContent.BackColor = Color.Transparent;
-            picEmailContent.Image = (Image)resources.GetObject("picEmailContent.Image");
-            picEmailContent.Location = new Point(25, 184);
-            picEmailContent.Name = "picEmailContent";
-            picEmailContent.Size = new Size(20, 20);
-            picEmailContent.SizeMode = PictureBoxSizeMode.Zoom;
-            picEmailContent.TabIndex = 10;
-            picEmailContent.TabStop = false;
-            // 
-            // picThreatAnalysis
-            // 
-            picThreatAnalysis.BackColor = Color.Transparent;
-            picThreatAnalysis.Image = (Image)resources.GetObject("picThreatAnalysis.Image");
-            picThreatAnalysis.Location = new Point(790, 301);
-            picThreatAnalysis.Name = "picThreatAnalysis";
-            picThreatAnalysis.Size = new Size(24, 24);
-            picThreatAnalysis.SizeMode = PictureBoxSizeMode.Zoom;
-            picThreatAnalysis.TabIndex = 11;
-            picThreatAnalysis.TabStop = false;
-            // 
-            // picRiskScore
-            // 
-            picRiskScore.BackColor = Color.Transparent;
-            picRiskScore.Image = (Image)resources.GetObject("picRiskScore.Image");
-            picRiskScore.Location = new Point(13, 20);
-            picRiskScore.Name = "picRiskScore";
-            picRiskScore.Size = new Size(20, 20);
-            picRiskScore.SizeMode = PictureBoxSizeMode.Zoom;
-            picRiskScore.TabIndex = 12;
-            picRiskScore.TabStop = false;
-            // 
-            // picSecurityStatus
-            // 
-            picSecurityStatus.BackColor = Color.Transparent;
-            picSecurityStatus.Image = (Image)resources.GetObject("picSecurityStatus.Image");
-            picSecurityStatus.Location = new Point(13, 116);
-            picSecurityStatus.Name = "picSecurityStatus";
-            picSecurityStatus.Size = new Size(20, 20);
-            picSecurityStatus.SizeMode = PictureBoxSizeMode.Zoom;
-            picSecurityStatus.TabIndex = 13;
-            picSecurityStatus.TabStop = false;
-            // 
-            // picDetectedIndicators
-            // 
-            picDetectedIndicators.BackColor = Color.Transparent;
-            picDetectedIndicators.Image = (Image)resources.GetObject("picDetectedIndicators.Image");
-            picDetectedIndicators.Location = new Point(13, 199);
-            picDetectedIndicators.Name = "picDetectedIndicators";
-            picDetectedIndicators.Size = new Size(20, 20);
-            picDetectedIndicators.SizeMode = PictureBoxSizeMode.Zoom;
-            picDetectedIndicators.TabIndex = 14;
-            picDetectedIndicators.TabStop = false;
-            // 
-            // picAnalysisSummary
-            // 
-            picAnalysisSummary.BackColor = Color.Transparent;
-            picAnalysisSummary.Image = (Image)resources.GetObject("picAnalysisSummary.Image");
-            picAnalysisSummary.Location = new Point(13, 327);
-            picAnalysisSummary.Name = "picAnalysisSummary";
-            picAnalysisSummary.Size = new Size(20, 20);
-            picAnalysisSummary.SizeMode = PictureBoxSizeMode.Zoom;
-            picAnalysisSummary.TabIndex = 15;
-            picAnalysisSummary.TabStop = false;
-            // 
-            // picRecentScans
-            // 
-            picRecentScans.BackColor = Color.Transparent;
-            picRecentScans.Image = (Image)resources.GetObject("picRecentScans.Image");
-            picRecentScans.Location = new Point(25, 749);
-            picRecentScans.Name = "picRecentScans";
-            picRecentScans.Size = new Size(24, 24);
-            picRecentScans.SizeMode = PictureBoxSizeMode.Zoom;
-            picRecentScans.TabIndex = 12;
-            picRecentScans.TabStop = false;
-            // 
             // EmailScannerForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -819,14 +820,23 @@
             Name = "EmailScannerForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "SecureShield - Email Scanner";
-            WindowState = FormWindowState.Maximized;
             Load += EmailScannerForm_Load;
             pnlMain.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)picRecentScans).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picThreatAnalysis).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picEmailAnalysis).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvRecentEmailScans).EndInit();
             pnlAnalysisResults.ResumeLayout(false);
             pnlAnalysisResults.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picAnalysisSummary).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picDetectedIndicators).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picSecurityStatus).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picRiskScore).EndInit();
             pnlEmailInput.ResumeLayout(false);
             pnlEmailInput.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picEmailContent).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picSubject).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picSender).EndInit();
             pnlThreadDetected.ResumeLayout(false);
             pnlThreadDetected.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picThreatDetected).EndInit();
@@ -839,16 +849,6 @@
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picBrandIcon).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picEmailAnalysis).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picSender).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picSubject).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picEmailContent).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picThreatAnalysis).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picRiskScore).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picSecurityStatus).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picDetectedIndicators).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picAnalysisSummary).EndInit();
-            ((System.ComponentModel.ISupportInitialize)picRecentScans).EndInit();
             ResumeLayout(false);
         }
 

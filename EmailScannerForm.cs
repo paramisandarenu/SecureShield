@@ -10,9 +10,13 @@ namespace SecureShield
 {
     public partial class EmailScannerForm : Form
     {
-        public EmailScannerForm()
+        private readonly DashboardForm dashboard;
+
+        public EmailScannerForm(DashboardForm dashboard)
         {
             InitializeComponent();
+
+            this.dashboard = dashboard;
         }
 
         private void lblSenderEmail_Click(object sender, EventArgs e)
@@ -21,6 +25,11 @@ namespace SecureShield
         }
 
         private void EmailScannerForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pnlMain_Paint(object sender, PaintEventArgs e)
         {
 
         }
