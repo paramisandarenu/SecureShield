@@ -59,6 +59,14 @@
             btnClearEmail = new Button();
             lblResultsTitle = new Label();
             pnlAnalysisResults = new Panel();
+            lblRiskScoreTitle = new Label();
+            lblRiskScoreValue = new Label();
+            lblSecurityStatusTitle = new Label();
+            lblSecurityStatus = new Label();
+            lblDetectedIndicatorsTitle = new Label();
+            rtDetectedIndicators = new RichTextBox();
+            lblAnalysisExplanationTitle = new Label();
+            lblAnalysisExplanation = new Label();
             pnlMain.SuspendLayout();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picBrandIcon).BeginInit();
@@ -69,6 +77,7 @@
             pnlThreadDetected.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picThreatDetected).BeginInit();
             pnlEmailInput.SuspendLayout();
+            pnlAnalysisResults.SuspendLayout();
             SuspendLayout();
             // 
             // pnlMain
@@ -435,10 +444,105 @@
             // pnlAnalysisResults
             // 
             pnlAnalysisResults.BackColor = Color.FromArgb(31, 41, 55);
+            pnlAnalysisResults.Controls.Add(lblAnalysisExplanation);
+            pnlAnalysisResults.Controls.Add(lblAnalysisExplanationTitle);
+            pnlAnalysisResults.Controls.Add(rtDetectedIndicators);
+            pnlAnalysisResults.Controls.Add(lblDetectedIndicatorsTitle);
+            pnlAnalysisResults.Controls.Add(lblSecurityStatus);
+            pnlAnalysisResults.Controls.Add(lblSecurityStatusTitle);
+            pnlAnalysisResults.Controls.Add(lblRiskScoreValue);
+            pnlAnalysisResults.Controls.Add(lblRiskScoreTitle);
             pnlAnalysisResults.Location = new Point(790, 335);
             pnlAnalysisResults.Name = "pnlAnalysisResults";
             pnlAnalysisResults.Size = new Size(385, 390);
             pnlAnalysisResults.TabIndex = 8;
+            // 
+            // lblRiskScoreTitle
+            // 
+            lblRiskScoreTitle.AutoSize = true;
+            lblRiskScoreTitle.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblRiskScoreTitle.ForeColor = Color.FromArgb(156, 163, 175);
+            lblRiskScoreTitle.Location = new Point(20, 20);
+            lblRiskScoreTitle.Name = "lblRiskScoreTitle";
+            lblRiskScoreTitle.Size = new Size(142, 20);
+            lblRiskScoreTitle.TabIndex = 0;
+            lblRiskScoreTitle.Text = "EMAIL RISK SCORE";
+            // 
+            // lblRiskScoreValue
+            // 
+            lblRiskScoreValue.AutoSize = true;
+            lblRiskScoreValue.Font = new Font("Segoe UI", 25.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblRiskScoreValue.ForeColor = Color.FromArgb(249, 250, 251);
+            lblRiskScoreValue.Location = new Point(20, 50);
+            lblRiskScoreValue.Name = "lblRiskScoreValue";
+            lblRiskScoreValue.Size = new Size(174, 57);
+            lblRiskScoreValue.TabIndex = 1;
+            lblRiskScoreValue.Text = "-- / 100";
+            // 
+            // lblSecurityStatusTitle
+            // 
+            lblSecurityStatusTitle.AutoSize = true;
+            lblSecurityStatusTitle.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSecurityStatusTitle.ForeColor = Color.FromArgb(156, 163, 175);
+            lblSecurityStatusTitle.Location = new Point(20, 115);
+            lblSecurityStatusTitle.Name = "lblSecurityStatusTitle";
+            lblSecurityStatusTitle.Size = new Size(136, 20);
+            lblSecurityStatusTitle.TabIndex = 2;
+            lblSecurityStatusTitle.Text = "SECURITY STATUS";
+            // 
+            // lblSecurityStatus
+            // 
+            lblSecurityStatus.AutoSize = true;
+            lblSecurityStatus.Font = new Font("Segoe UI", 13.2000008F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSecurityStatus.ForeColor = Color.FromArgb(96, 165, 250);
+            lblSecurityStatus.Location = new Point(20, 145);
+            lblSecurityStatus.Name = "lblSecurityStatus";
+            lblSecurityStatus.Size = new Size(205, 31);
+            lblSecurityStatus.TabIndex = 3;
+            lblSecurityStatus.Text = "Awaiting Analysis";
+            // 
+            // lblDetectedIndicatorsTitle
+            // 
+            lblDetectedIndicatorsTitle.AutoSize = true;
+            lblDetectedIndicatorsTitle.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDetectedIndicatorsTitle.ForeColor = Color.FromArgb(156, 163, 175);
+            lblDetectedIndicatorsTitle.Location = new Point(20, 195);
+            lblDetectedIndicatorsTitle.Name = "lblDetectedIndicatorsTitle";
+            lblDetectedIndicatorsTitle.Size = new Size(175, 20);
+            lblDetectedIndicatorsTitle.TabIndex = 4;
+            lblDetectedIndicatorsTitle.Text = "DETECTED INDICATORS";
+            // 
+            // rtDetectedIndicators
+            // 
+            rtDetectedIndicators.BackColor = Color.FromArgb(17, 24, 39);
+            rtDetectedIndicators.BorderStyle = BorderStyle.None;
+            rtDetectedIndicators.ForeColor = Color.FromArgb(229, 231, 235);
+            rtDetectedIndicators.Location = new Point(20, 225);
+            rtDetectedIndicators.Name = "rtDetectedIndicators";
+            rtDetectedIndicators.ReadOnly = true;
+            rtDetectedIndicators.Size = new Size(345, 85);
+            rtDetectedIndicators.TabIndex = 5;
+            rtDetectedIndicators.Text = "";
+            // 
+            // lblAnalysisExplanationTitle
+            // 
+            lblAnalysisExplanationTitle.AutoSize = true;
+            lblAnalysisExplanationTitle.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblAnalysisExplanationTitle.ForeColor = Color.FromArgb(156, 163, 175);
+            lblAnalysisExplanationTitle.Location = new Point(20, 325);
+            lblAnalysisExplanationTitle.Name = "lblAnalysisExplanationTitle";
+            lblAnalysisExplanationTitle.Size = new Size(161, 20);
+            lblAnalysisExplanationTitle.TabIndex = 6;
+            lblAnalysisExplanationTitle.Text = "ANALYSIS SUMMARY";
+            // 
+            // lblAnalysisExplanation
+            // 
+            lblAnalysisExplanation.ForeColor = Color.FromArgb(209, 213, 219);
+            lblAnalysisExplanation.Location = new Point(20, 350);
+            lblAnalysisExplanation.Name = "lblAnalysisExplanation";
+            lblAnalysisExplanation.Size = new Size(345, 30);
+            lblAnalysisExplanation.TabIndex = 7;
+            lblAnalysisExplanation.Text = "Analysis details will appear here.";
             // 
             // EmailScannerForm
             // 
@@ -467,6 +571,8 @@
             ((System.ComponentModel.ISupportInitialize)picThreatDetected).EndInit();
             pnlEmailInput.ResumeLayout(false);
             pnlEmailInput.PerformLayout();
+            pnlAnalysisResults.ResumeLayout(false);
+            pnlAnalysisResults.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -503,5 +609,13 @@
         private Button btnClearEmail;
         private Panel pnlAnalysisResults;
         private Label lblResultsTitle;
+        private Label lblRiskScoreValue;
+        private Label lblRiskScoreTitle;
+        private Label lblSecurityStatus;
+        private Label lblSecurityStatusTitle;
+        private RichTextBox rtDetectedIndicators;
+        private Label lblDetectedIndicatorsTitle;
+        private Label lblAnalysisExplanation;
+        private Label lblAnalysisExplanationTitle;
     }
 }
