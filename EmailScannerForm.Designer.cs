@@ -115,7 +115,7 @@
             // pnlMain
             // 
             pnlMain.AutoScroll = true;
-            pnlMain.AutoScrollMinSize = new Size(0, 1200);
+            pnlMain.AutoScrollMinSize = new Size(1200, 1200);
             pnlMain.Controls.Add(picRecentScans);
             pnlMain.Controls.Add(picThreatAnalysis);
             pnlMain.Controls.Add(picEmailAnalysis);
@@ -130,9 +130,10 @@
             pnlMain.Controls.Add(pnlEmailScanned);
             pnlMain.Controls.Add(lblStatisticsTitle);
             pnlMain.Controls.Add(pnlHeader);
+            pnlMain.Dock = DockStyle.Fill;
             pnlMain.Location = new Point(0, 0);
             pnlMain.Name = "pnlMain";
-            pnlMain.Size = new Size(1250, 1050);
+            pnlMain.Size = new Size(1182, 753);
             pnlMain.TabIndex = 0;
             pnlMain.Paint += pnlMain_Paint;
             // 
@@ -140,7 +141,7 @@
             // 
             picRecentScans.BackColor = Color.Transparent;
             picRecentScans.Image = (Image)resources.GetObject("picRecentScans.Image");
-            picRecentScans.Location = new Point(25, 749);
+            picRecentScans.Location = new Point(25, 848);
             picRecentScans.Name = "picRecentScans";
             picRecentScans.Size = new Size(24, 24);
             picRecentScans.SizeMode = PictureBoxSizeMode.Zoom;
@@ -151,7 +152,7 @@
             // 
             picThreatAnalysis.BackColor = Color.Transparent;
             picThreatAnalysis.Image = (Image)resources.GetObject("picThreatAnalysis.Image");
-            picThreatAnalysis.Location = new Point(790, 301);
+            picThreatAnalysis.Location = new Point(751, 360);
             picThreatAnalysis.Name = "picThreatAnalysis";
             picThreatAnalysis.Size = new Size(24, 24);
             picThreatAnalysis.SizeMode = PictureBoxSizeMode.Zoom;
@@ -162,7 +163,7 @@
             // 
             picEmailAnalysis.BackColor = Color.Transparent;
             picEmailAnalysis.Image = (Image)resources.GetObject("picEmailAnalysis.Image");
-            picEmailAnalysis.Location = new Point(25, 301);
+            picEmailAnalysis.Location = new Point(25, 360);
             picEmailAnalysis.Name = "picEmailAnalysis";
             picEmailAnalysis.Size = new Size(24, 24);
             picEmailAnalysis.SizeMode = PictureBoxSizeMode.Zoom;
@@ -200,7 +201,7 @@
             dgvRecentEmailScans.DefaultCellStyle = dataGridViewCellStyle2;
             dgvRecentEmailScans.EnableHeadersVisualStyles = false;
             dgvRecentEmailScans.GridColor = Color.FromArgb(55, 65, 81);
-            dgvRecentEmailScans.Location = new Point(25, 785);
+            dgvRecentEmailScans.Location = new Point(25, 894);
             dgvRecentEmailScans.MultiSelect = false;
             dgvRecentEmailScans.Name = "dgvRecentEmailScans";
             dgvRecentEmailScans.ReadOnly = true;
@@ -208,7 +209,7 @@
             dgvRecentEmailScans.RowHeadersWidth = 51;
             dgvRecentEmailScans.RowTemplate.Height = 35;
             dgvRecentEmailScans.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvRecentEmailScans.Size = new Size(1150, 190);
+            dgvRecentEmailScans.Size = new Size(1116, 200);
             dgvRecentEmailScans.TabIndex = 10;
             // 
             // colEmailSubject
@@ -264,7 +265,7 @@
             lblRecentScansTitle.BackColor = Color.Transparent;
             lblRecentScansTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblRecentScansTitle.ForeColor = Color.FromArgb(249, 250, 251);
-            lblRecentScansTitle.Location = new Point(55, 738);
+            lblRecentScansTitle.Location = new Point(55, 837);
             lblRecentScansTitle.Name = "lblRecentScansTitle";
             lblRecentScansTitle.Size = new Size(305, 35);
             lblRecentScansTitle.TabIndex = 9;
@@ -285,9 +286,9 @@
             pnlAnalysisResults.Controls.Add(lblSecurityStatusTitle);
             pnlAnalysisResults.Controls.Add(lblRiskScoreValue);
             pnlAnalysisResults.Controls.Add(lblRiskScoreTitle);
-            pnlAnalysisResults.Location = new Point(790, 335);
+            pnlAnalysisResults.Location = new Point(751, 405);
             pnlAnalysisResults.Name = "pnlAnalysisResults";
-            pnlAnalysisResults.Size = new Size(385, 390);
+            pnlAnalysisResults.Size = new Size(390, 390);
             pnlAnalysisResults.TabIndex = 8;
             // 
             // picAnalysisSummary
@@ -339,7 +340,7 @@
             lblAnalysisExplanation.ForeColor = Color.FromArgb(209, 213, 219);
             lblAnalysisExplanation.Location = new Point(20, 350);
             lblAnalysisExplanation.Name = "lblAnalysisExplanation";
-            lblAnalysisExplanation.Size = new Size(345, 30);
+            lblAnalysisExplanation.Size = new Size(397, 30);
             lblAnalysisExplanation.TabIndex = 7;
             lblAnalysisExplanation.Text = "Analysis details will appear here.";
             // 
@@ -362,7 +363,7 @@
             rtDetectedIndicators.Location = new Point(20, 225);
             rtDetectedIndicators.Name = "rtDetectedIndicators";
             rtDetectedIndicators.ReadOnly = true;
-            rtDetectedIndicators.Size = new Size(345, 85);
+            rtDetectedIndicators.Size = new Size(354, 85);
             rtDetectedIndicators.TabIndex = 5;
             rtDetectedIndicators.Text = "";
             // 
@@ -426,7 +427,7 @@
             lblResultsTitle.BackColor = Color.Transparent;
             lblResultsTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblResultsTitle.ForeColor = Color.FromArgb(249, 250, 251);
-            lblResultsTitle.Location = new Point(816, 290);
+            lblResultsTitle.Location = new Point(781, 349);
             lblResultsTitle.Name = "lblResultsTitle";
             lblResultsTitle.Size = new Size(284, 35);
             lblResultsTitle.TabIndex = 7;
@@ -446,9 +447,9 @@
             pnlEmailInput.Controls.Add(lblEmailSubject);
             pnlEmailInput.Controls.Add(txtSenderEmail);
             pnlEmailInput.Controls.Add(lblSenderEmail);
-            pnlEmailInput.Location = new Point(25, 335);
+            pnlEmailInput.Location = new Point(25, 405);
             pnlEmailInput.Name = "pnlEmailInput";
-            pnlEmailInput.Size = new Size(740, 390);
+            pnlEmailInput.Size = new Size(687, 390);
             pnlEmailInput.TabIndex = 6;
             // 
             // picEmailContent
@@ -493,7 +494,7 @@
             btnClearEmail.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClearEmail.ForeColor = Color.White;
             btnClearEmail.Image = (Image)resources.GetObject("btnClearEmail.Image");
-            btnClearEmail.Location = new Point(590, 335);
+            btnClearEmail.Location = new Point(545, 330);
             btnClearEmail.Name = "btnClearEmail";
             btnClearEmail.Size = new Size(115, 40);
             btnClearEmail.TabIndex = 7;
@@ -511,7 +512,7 @@
             btnAnalyzeEmail.ForeColor = Color.White;
             btnAnalyzeEmail.Image = (Image)resources.GetObject("btnAnalyzeEmail.Image");
             btnAnalyzeEmail.ImageAlign = ContentAlignment.MiddleLeft;
-            btnAnalyzeEmail.Location = new Point(405, 335);
+            btnAnalyzeEmail.Location = new Point(348, 330);
             btnAnalyzeEmail.Name = "btnAnalyzeEmail";
             btnAnalyzeEmail.Size = new Size(170, 40);
             btnAnalyzeEmail.TabIndex = 6;
@@ -529,7 +530,7 @@
             txtEmailContent.Multiline = true;
             txtEmailContent.Name = "txtEmailContent";
             txtEmailContent.ScrollBars = ScrollBars.Vertical;
-            txtEmailContent.Size = new Size(680, 105);
+            txtEmailContent.Size = new Size(635, 105);
             txtEmailContent.TabIndex = 5;
             // 
             // lblEmailContent
@@ -552,7 +553,7 @@
             txtEmailSubject.Location = new Point(25, 130);
             txtEmailSubject.Multiline = true;
             txtEmailSubject.Name = "txtEmailSubject";
-            txtEmailSubject.Size = new Size(680, 35);
+            txtEmailSubject.Size = new Size(635, 35);
             txtEmailSubject.TabIndex = 3;
             // 
             // lblEmailSubject
@@ -575,7 +576,7 @@
             txtSenderEmail.Location = new Point(25, 50);
             txtSenderEmail.Multiline = true;
             txtSenderEmail.Name = "txtSenderEmail";
-            txtSenderEmail.Size = new Size(680, 35);
+            txtSenderEmail.Size = new Size(635, 35);
             txtSenderEmail.TabIndex = 1;
             // 
             // lblSenderEmail
@@ -594,7 +595,7 @@
             lblAnalysisTitle.BackColor = Color.Transparent;
             lblAnalysisTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblAnalysisTitle.ForeColor = Color.FromArgb(249, 250, 251);
-            lblAnalysisTitle.Location = new Point(55, 290);
+            lblAnalysisTitle.Location = new Point(55, 349);
             lblAnalysisTitle.Name = "lblAnalysisTitle";
             lblAnalysisTitle.Size = new Size(305, 35);
             lblAnalysisTitle.TabIndex = 5;
@@ -606,9 +607,9 @@
             pnlThreadDetected.Controls.Add(lblThreatDetectedValue);
             pnlThreadDetected.Controls.Add(lblThreatDetectedTitle);
             pnlThreadDetected.Controls.Add(picThreatDetected);
-            pnlThreadDetected.Location = new Point(785, 155);
+            pnlThreadDetected.Location = new Point(786, 178);
             pnlThreadDetected.Name = "pnlThreadDetected";
-            pnlThreadDetected.Size = new Size(390, 115);
+            pnlThreadDetected.Size = new Size(355, 115);
             pnlThreadDetected.TabIndex = 4;
             // 
             // lblThreatDetectedValue
@@ -650,7 +651,7 @@
             pnlSuspeciousEmails.Controls.Add(lblSuspiciousEmailsValue);
             pnlSuspeciousEmails.Controls.Add(lblSuspiciousEmailsTitle);
             pnlSuspeciousEmails.Controls.Add(picSucpiciousEmails);
-            pnlSuspeciousEmails.Location = new Point(405, 155);
+            pnlSuspeciousEmails.Location = new Point(408, 178);
             pnlSuspeciousEmails.Name = "pnlSuspeciousEmails";
             pnlSuspeciousEmails.Size = new Size(355, 115);
             pnlSuspeciousEmails.TabIndex = 3;
@@ -694,7 +695,7 @@
             pnlEmailScanned.Controls.Add(lblEmailScannedValue);
             pnlEmailScanned.Controls.Add(lblEmailScannedTitle);
             pnlEmailScanned.Controls.Add(picEmailScanned);
-            pnlEmailScanned.Location = new Point(25, 155);
+            pnlEmailScanned.Location = new Point(25, 178);
             pnlEmailScanned.Name = "pnlEmailScanned";
             pnlEmailScanned.Size = new Size(355, 115);
             pnlEmailScanned.TabIndex = 2;
@@ -737,7 +738,7 @@
             lblStatisticsTitle.BackColor = Color.Transparent;
             lblStatisticsTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStatisticsTitle.ForeColor = Color.FromArgb(249, 250, 251);
-            lblStatisticsTitle.Location = new Point(25, 110);
+            lblStatisticsTitle.Location = new Point(25, 120);
             lblStatisticsTitle.Name = "lblStatisticsTitle";
             lblStatisticsTitle.Size = new Size(300, 35);
             lblStatisticsTitle.TabIndex = 1;
@@ -753,7 +754,7 @@
             pnlHeader.Controls.Add(picBrandIcon);
             pnlHeader.Location = new Point(25, 15);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(1150, 75);
+            pnlHeader.Size = new Size(1116, 75);
             pnlHeader.TabIndex = 0;
             // 
             // btnBackToDashboard
@@ -766,7 +767,7 @@
             btnBackToDashboard.ForeColor = Color.White;
             btnBackToDashboard.Image = (Image)resources.GetObject("btnBackToDashboard.Image");
             btnBackToDashboard.ImageAlign = ContentAlignment.MiddleLeft;
-            btnBackToDashboard.Location = new Point(950, 18);
+            btnBackToDashboard.Location = new Point(901, 18);
             btnBackToDashboard.Name = "btnBackToDashboard";
             btnBackToDashboard.Size = new Size(180, 40);
             btnBackToDashboard.TabIndex = 3;
@@ -792,7 +793,7 @@
             lblBrand.BackColor = Color.Transparent;
             lblBrand.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblBrand.ForeColor = Color.FromArgb(249, 250, 251);
-            lblBrand.Location = new Point(70, 15);
+            lblBrand.Location = new Point(70, 14);
             lblBrand.Name = "lblBrand";
             lblBrand.Size = new Size(185, 38);
             lblBrand.TabIndex = 1;
@@ -814,7 +815,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(17, 24, 39);
-            ClientSize = new Size(1202, 753);
+            ClientSize = new Size(1182, 753);
             Controls.Add(pnlMain);
             MinimumSize = new Size(1200, 800);
             Name = "EmailScannerForm";

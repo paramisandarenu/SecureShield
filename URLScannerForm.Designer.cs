@@ -123,7 +123,7 @@
             pnlURLInput.Controls.Add(lblEnterURL);
             pnlURLInput.Location = new Point(30, 135);
             pnlURLInput.Name = "pnlURLInput";
-            pnlURLInput.Size = new Size(1202, 155);
+            pnlURLInput.Size = new Size(1107, 155);
             pnlURLInput.TabIndex = 2;
             // 
             // picLink
@@ -145,7 +145,7 @@
             btnScanURL.FlatStyle = FlatStyle.Flat;
             btnScanURL.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnScanURL.ForeColor = Color.White;
-            btnScanURL.Location = new Point(1011, 58);
+            btnScanURL.Location = new Point(916, 56);
             btnScanURL.Name = "btnScanURL";
             btnScanURL.Size = new Size(150, 40);
             btnScanURL.TabIndex = 2;
@@ -162,7 +162,7 @@
             txtURL.Multiline = true;
             txtURL.Name = "txtURL";
             txtURL.PlaceholderText = "https://example.com";
-            txtURL.Size = new Size(923, 38);
+            txtURL.Size = new Size(787, 38);
             txtURL.TabIndex = 1;
             // 
             // lblEnterURL
@@ -240,7 +240,7 @@
             pnlSuspicious.Controls.Add(lblSuspiciousCount);
             pnlSuspicious.Controls.Add(lblSuspiciousTitle);
             pnlSuspicious.Controls.Add(picSuspicious);
-            pnlSuspicious.Location = new Point(488, 315);
+            pnlSuspicious.Location = new Point(453, 315);
             pnlSuspicious.Name = "pnlSuspicious";
             pnlSuspicious.Size = new Size(285, 125);
             pnlSuspicious.TabIndex = 5;
@@ -286,7 +286,7 @@
             pnlThreats.Controls.Add(lblThreatsCount);
             pnlThreats.Controls.Add(lblThreatsTitle);
             pnlThreats.Controls.Add(picThreats);
-            pnlThreats.Location = new Point(947, 315);
+            pnlThreats.Location = new Point(852, 315);
             pnlThreats.Name = "pnlThreats";
             pnlThreats.Size = new Size(285, 125);
             pnlThreats.TabIndex = 6;
@@ -345,7 +345,7 @@
             pnlScanAnalysis.Controls.Add(picAnalysis);
             pnlScanAnalysis.Location = new Point(30, 465);
             pnlScanAnalysis.Name = "pnlScanAnalysis";
-            pnlScanAnalysis.Size = new Size(1202, 249);
+            pnlScanAnalysis.Size = new Size(1107, 249);
             pnlScanAnalysis.TabIndex = 7;
             pnlScanAnalysis.Paint += pnlScanAnalysis_Paint;
             // 
@@ -355,7 +355,7 @@
             lblPhishingStatus.BackColor = Color.Transparent;
             lblPhishingStatus.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPhishingStatus.ForeColor = Color.FromArgb(156, 163, 175);
-            lblPhishingStatus.Location = new Point(1043, 207);
+            lblPhishingStatus.Location = new Point(982, 207);
             lblPhishingStatus.Name = "lblPhishingStatus";
             lblPhishingStatus.Size = new Size(63, 20);
             lblPhishingStatus.TabIndex = 13;
@@ -400,7 +400,7 @@
             lblDomainStatus.BackColor = Color.Transparent;
             lblDomainStatus.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDomainStatus.ForeColor = Color.FromArgb(156, 163, 175);
-            lblDomainStatus.Location = new Point(1043, 156);
+            lblDomainStatus.Location = new Point(982, 156);
             lblDomainStatus.Name = "lblDomainStatus";
             lblDomainStatus.Size = new Size(63, 20);
             lblDomainStatus.TabIndex = 9;
@@ -445,7 +445,7 @@
             lblURLStructureStatus.BackColor = Color.Transparent;
             lblURLStructureStatus.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblURLStructureStatus.ForeColor = Color.FromArgb(156, 163, 175);
-            lblURLStructureStatus.Location = new Point(1043, 98);
+            lblURLStructureStatus.Location = new Point(982, 98);
             lblURLStructureStatus.Name = "lblURLStructureStatus";
             lblURLStructureStatus.Size = new Size(63, 20);
             lblURLStructureStatus.TabIndex = 5;
@@ -517,7 +517,7 @@
             pnlScanResult.ImeMode = ImeMode.NoControl;
             pnlScanResult.Location = new Point(30, 744);
             pnlScanResult.Name = "pnlScanResult";
-            pnlScanResult.Size = new Size(1202, 246);
+            pnlScanResult.Size = new Size(1107, 246);
             pnlScanResult.TabIndex = 8;
             // 
             // lblResultExplanation
@@ -597,7 +597,7 @@
             btnBackToDashboard.FlatStyle = FlatStyle.Flat;
             btnBackToDashboard.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnBackToDashboard.ForeColor = Color.FromArgb(96, 165, 250);
-            btnBackToDashboard.Location = new Point(1102, 45);
+            btnBackToDashboard.Location = new Point(1007, 45);
             btnBackToDashboard.Name = "btnBackToDashboard";
             btnBackToDashboard.Size = new Size(130, 38);
             btnBackToDashboard.TabIndex = 9;
@@ -609,9 +609,10 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoScroll = true;
             AutoScrollMinSize = new Size(0, 1200);
             BackColor = Color.FromArgb(17, 24, 39);
-            ClientSize = new Size(1277, 1031);
+            ClientSize = new Size(1182, 753);
             Controls.Add(btnBackToDashboard);
             Controls.Add(pnlScanResult);
             Controls.Add(pnlScanAnalysis);
