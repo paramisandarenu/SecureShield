@@ -670,12 +670,15 @@ namespace SecureShield
             }
         }
 
-        // ==========================================
-        // EXISTING DESIGNER EVENT
-        // ==========================================
+       
 
         private void lblSenderEmail_Click(object sender, EventArgs e)
         {
+        }
+
+        private void pnlMain_Paint(object sender, PaintEventArgs e)
+        {
+            // No custom painting is required.
         }
     }
 }

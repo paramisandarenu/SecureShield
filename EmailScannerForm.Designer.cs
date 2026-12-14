@@ -141,7 +141,7 @@
             // 
             picRecentScans.BackColor = Color.Transparent;
             picRecentScans.Image = (Image)resources.GetObject("picRecentScans.Image");
-            picRecentScans.Location = new Point(25, 848);
+            picRecentScans.Location = new Point(25, 898);
             picRecentScans.Name = "picRecentScans";
             picRecentScans.Size = new Size(24, 24);
             picRecentScans.SizeMode = PictureBoxSizeMode.Zoom;
@@ -201,7 +201,7 @@
             dgvRecentEmailScans.DefaultCellStyle = dataGridViewCellStyle2;
             dgvRecentEmailScans.EnableHeadersVisualStyles = false;
             dgvRecentEmailScans.GridColor = Color.FromArgb(55, 65, 81);
-            dgvRecentEmailScans.Location = new Point(25, 894);
+            dgvRecentEmailScans.Location = new Point(25, 950);
             dgvRecentEmailScans.MultiSelect = false;
             dgvRecentEmailScans.Name = "dgvRecentEmailScans";
             dgvRecentEmailScans.ReadOnly = true;
@@ -265,7 +265,7 @@
             lblRecentScansTitle.BackColor = Color.Transparent;
             lblRecentScansTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblRecentScansTitle.ForeColor = Color.FromArgb(249, 250, 251);
-            lblRecentScansTitle.Location = new Point(55, 837);
+            lblRecentScansTitle.Location = new Point(55, 887);
             lblRecentScansTitle.Name = "lblRecentScansTitle";
             lblRecentScansTitle.Size = new Size(305, 35);
             lblRecentScansTitle.TabIndex = 9;
@@ -288,7 +288,7 @@
             pnlAnalysisResults.Controls.Add(lblRiskScoreTitle);
             pnlAnalysisResults.Location = new Point(751, 405);
             pnlAnalysisResults.Name = "pnlAnalysisResults";
-            pnlAnalysisResults.Size = new Size(390, 390);
+            pnlAnalysisResults.Size = new Size(390, 450);
             pnlAnalysisResults.TabIndex = 8;
             // 
             // picAnalysisSummary
@@ -340,7 +340,7 @@
             lblAnalysisExplanation.ForeColor = Color.FromArgb(209, 213, 219);
             lblAnalysisExplanation.Location = new Point(20, 350);
             lblAnalysisExplanation.Name = "lblAnalysisExplanation";
-            lblAnalysisExplanation.Size = new Size(397, 30);
+            lblAnalysisExplanation.Size = new Size(350, 80);
             lblAnalysisExplanation.TabIndex = 7;
             lblAnalysisExplanation.Text = "Analysis details will appear here.";
             // 
@@ -449,7 +449,7 @@
             pnlEmailInput.Controls.Add(lblSenderEmail);
             pnlEmailInput.Location = new Point(25, 405);
             pnlEmailInput.Name = "pnlEmailInput";
-            pnlEmailInput.Size = new Size(687, 390);
+            pnlEmailInput.Size = new Size(687, 450);
             pnlEmailInput.TabIndex = 6;
             // 
             // picEmailContent
