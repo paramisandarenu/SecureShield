@@ -17,8 +17,17 @@ namespace SecureShield
             InitializeComponent();
 
             this.dashboard = dashboard;
+
+            btnBackToDashboard.Click += btnBackToDashboard_Click;
+            btnAnalyzeEmail.Click += btnAnalyzeEmail_Click;
+            btnClearEmail.Click += btnClearEmail_Click;
         }
 
+        private void btnBackToDashboard_Click(object sender, EventArgs e)
+        {
+            dashboard.Show();
+            this.Close();
+        }
         private void lblSenderEmail_Click(object sender, EventArgs e)
         {
 
